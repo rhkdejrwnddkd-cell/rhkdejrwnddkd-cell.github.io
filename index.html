@@ -582,10 +582,13 @@ function parse(v) {
     else if (!name) name = p;
   }
   if (kind === "praise") name = (service || "예배") + " AWG 찬양";
+  // "(12월 20일) 주일예배"처럼 날짜만 있는 제목은 예배 전체 영상입니다
+  const full = kind === "sermon" && /^\d+월\s*\d+일$/.test(name);
+  if (full) name = (service || "예배") + " 전체 영상 · " + name;
   if (!name) name = scripture || raw;
   const d = v.published ? new Date(v.published) : null;
   const date = d && !isNaN(d) ? `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.` : "";
-  return { ...v, kind, service, name, scripture: kind === "sermon" && name !== scripture ? scripture : "", date };
+  return { ...v, kind, service, name, full, scripture: kind === "sermon" && name !== scripture ? scripture : "", date };
 }
 
 let videos = SEED.map(parse);
@@ -620,7 +623,7 @@ function renderGrid() {
 $("grid-more").addEventListener("click", () => { $("grid").classList.add("open"); $("grid-more").hidden = true; });
 
 function renderLatest() {
-  const s = videos.find((v) => v.kind === "sermon") || videos[0];
+  const s = videos.find((v) => v.kind === "sermon" && !v.full) || videos.find((v) => v.kind === "sermon") || videos[0];
   if (s) { show(s, false); $("now-kind").textContent = "가장 최근 말씀"; }
 }
 
