@@ -163,6 +163,7 @@ h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.2; margin: 0; text-wrap
 .vid b { font: var(--display-w) 19px/1.4 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .vid .meta { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .more { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+.grid-more { display: none; }
 
 /* 처음 오셨나요 */
 .first { background: var(--mount); color: #F3EEE3; position: relative; }
@@ -279,6 +280,22 @@ footer .legal { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(-
 
 /* 휴대전화 */
 @media (max-width: 720px) {
+  .four { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .four b { font-size: 18px; }
+  .four span { font-size: 14px; }
+  .people { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .people b { font-size: 20px; }
+  .sok { margin-top: 32px; }
+  .sok li { font-size: 17px; padding: 12px 14px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .grid:not(.open) li:nth-child(n+5) { display: none; }
+  .grid-more:not([hidden]) { display: block; width: 100%; margin-top: 22px; text-align: center; }
+  .vid { gap: 7px; }
+  .vid b { font-size: 16px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .vid .meta { font-size: 13px; }
+  .vid .badge { font-size: 12px; padding: 1px 7px; }
+  .tabs { margin: 32px 0 16px; }
+  .tab { padding: 10px 14px; font-size: 16px; }
   body[data-sian="c"] .hero .wrap { padding-block: 48px 200px; }
   body[data-sian="c"] .sound { bottom: 110px; right: 50%; transform: translateX(50%); white-space: nowrap; }
   .quick .wrap { grid-template-columns: 1fr 1fr; column-gap: 16px; }
@@ -351,6 +368,7 @@ footer .legal { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(-
         <button class="tab" role="tab" data-kind="all" aria-selected="false">전체</button>
       </div>
       <ul class="grid" id="grid"></ul>
+      <button class="btn line grid-more" id="grid-more" type="button" hidden>영상 더 보기</button>
       <div class="more"><a class="btn line" href="https://www.youtube.com/@광덕중앙감리교회/videos" target="_blank" rel="noopener">지난 영상 모두 보기</a></div>
     </div>
   </section>
@@ -581,7 +599,11 @@ function renderGrid() {
     b.addEventListener("click", () => show(v, true));
     li.append(b); grid.append(li);
   }
+  grid.classList.remove("open");
+  $("grid-more").hidden = grid.children.length <= 4;
 }
+
+$("grid-more").addEventListener("click", () => { $("grid").classList.add("open"); $("grid-more").hidden = true; });
 
 function renderLatest() {
   const s = videos.find((v) => v.kind === "sermon") || videos[0];
