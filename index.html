@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광덕중앙감리교회</title>
+<meta name="description" content="천안 광덕면의 K-시골 교회, 광덕중앙감리교회. 주일예배와 수요예배 말씀, AWG 찬양 영상을 매주 만나 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="광덕중앙감리교회">
+<meta property="og:description" content="산자락에서, 예배하는 교회. 주일예배 오전 10시 30분 · 충남 천안시 동남구 광덕면 광덕로 220">
+<meta property="og:image" content="https://i.ytimg.com/vi/N887CQjBL10/hqdefault.jpg">
+<meta name="theme-color" content="#162C1E">
+<link rel="icon" href="kmc-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 광덕중앙감리교회의 세 가지 재료: 초록 산 · 우드 베이지 예배당 · 검정 회색 타일 외벽.
+   시안 A = 외벽(타일)이 주인공, B = 예배당 안(우드)이 주인공, C = 산이 주인공.
+   구조는 같고, body[data-sian]이 색·서체·모서리·첫 화면 배치를 바꿉니다. */
+:root {
+  --tile: #1D1F20;  --tile-2: #2A2D2E;  --grout: #3B3F40;   /* 외벽 타일 */
+  --wood: #C39A6B;  --wood-deep: #8C6239;  --beige: #F0E7D8;  --beige-2: #E4D7C2;  /* 예배당 */
+  --mount: #24452F;  --mount-deep: #162C1E;  --leaf: #4F8A5B;  /* 산 */
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "Hahmlet", "Nanum Myeongjo", "Batang", serif;
+  color-scheme: light;
+}
+body[data-sian="a"] {
+  --bg: var(--tile); --surface: var(--tile-2); --ink: #F1EFEA; --muted: #A4A8A6; --line: var(--grout);
+  --accent: var(--wood); --on-accent: #1D1F20; --second: var(--leaf);
+  --head-bg: rgba(29,31,32,0.92); --head-ink: #F1EFEA;
+  --display: var(--sans); --display-w: 700; --radius: 0px; --tracking: -0.04em;
+  --pattern: linear-gradient(var(--grout) 1px, transparent 1px) 0 0 / 100% 96px, linear-gradient(90deg, var(--grout) 1px, transparent 1px) 0 0 / 192px 100%;
+}
+body[data-sian="b"] {
+  --bg: var(--beige); --surface: #FAF5EC; --ink: #26221D; --muted: #6E655A; --line: #D5C6AE;
+  --accent: var(--mount); --on-accent: #F5F0E6; --second: var(--wood-deep);
+  --head-bg: rgba(240,231,216,0.94); --head-ink: #26221D;
+  --display: var(--serif); --display-w: 900; --radius: 14px; --tracking: -0.035em;
+  --pattern: none;
+}
+body[data-sian="c"] {
+  --bg: #F3EEE3; --surface: #FFFFFF; --ink: #1B2A20; --muted: #5E6B61; --line: #D6D5C6;
+  --accent: var(--mount); --on-accent: #F3EEE3; --second: var(--wood-deep);
+  --head-bg: rgba(22,44,30,0.9); --head-ink: #F3EEE3;
+  --display: var(--serif); --display-w: 900; --radius: 6px; --tracking: -0.035em;
+  --pattern: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.75 var(--sans); word-break: keep-all; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3, .display { font-family: var(--display); font-weight: var(--display-w); letter-spacing: var(--tracking); }
+
+/* 머리줄 */
+.head { position: sticky; top: 0; z-index: 20; background: var(--head-bg); color: var(--head-ink); backdrop-filter: blur(8px); }
+.head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-block: 12px; }
+.brand { font: var(--display-w) 20px/1.2 var(--display); text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.brand i { width: 12px; height: 26px; background: linear-gradient(var(--leaf) 0 33%, var(--wood) 33% 66%, #6A6E6F 66%); display: block; }
+.head nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 16px; }
+.head nav a { text-decoration: none; padding: 6px 0; }
+.head nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 700 17px/1.2 var(--sans); text-decoration: none; cursor: pointer; border: 0; border-radius: var(--radius); padding: 13px 22px; background: var(--accent); color: var(--on-accent); }
+.btn:hover { filter: brightness(1.08); }
+.btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.head nav a.btn { padding: 9px 16px; font-size: 15px; }
+@media (max-width: 720px) {
+  .head nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 18px; padding-bottom: 4px; scrollbar-width: none; }
+  .head nav::-webkit-scrollbar { display: none; }
+  .head nav a { white-space: nowrap; flex: none; }
+}
+
+/* 감리회 로고: 흰 바탕 검정 그림이라, 어두운 곳에서는 뒤집어 흰 선으로 보여 줍니다 */
+.kmc { height: 38px; width: auto; flex: none; filter: invert(1); mix-blend-mode: screen; }
+body[data-sian="b"] .head .kmc, body[data-sian="b"] .kmc.on-bg, body[data-sian="c"] .kmc.on-bg { filter: none; mix-blend-mode: multiply; }
+.kmc-row { display: flex; align-items: center; gap: 10px; }
+.foot-id { display: flex; align-items: center; gap: 16px; }
+.foot-id .kmc { height: 56px; }
+
+/* 첫 화면: 홍보영상 */
+.hero { position: relative; color: #F4F1EA; display: grid; }
+.hero-media { position: absolute; inset: 0; overflow: hidden; background: #111 center/cover; }
+.hero-media iframe, .hero-media video { position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw); min-width: 100%; min-height: 100%; aspect-ratio: 16 / 9; transform: translate(-50%, -50%); border: 0; pointer-events: none; object-fit: cover; }
+.hero-shade { position: absolute; inset: 0; background: var(--shade); }
+.hero .wrap { position: relative; width: 100%; display: flex; flex-direction: column; gap: 22px; }
+.eyebrow { font-size: 14px; letter-spacing: 0.16em; margin: 0; }
+h1 { font-size: clamp(40px, 7.6vw, 92px); line-height: 1.08; margin: 0; text-wrap: balance; }
+.lead { margin: 0; max-width: 30em; font-size: 19px;  text-wrap: balance; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.sound { position: absolute; right: 16px; bottom: 16px; z-index: 3; font: 500 14px/1 var(--sans); padding: 10px 14px; border: 0; border-radius: 999px; cursor: pointer; background: rgba(0,0,0,0.55); color: #fff; }
+.ridge { display: none; position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 120px; }
+
+/* A — 외벽: 영상이 화면 가득, 글은 왼쪽 아래 큰 고딕 */
+body[data-sian="a"] .hero { min-height: clamp(480px, 54vw, 700px); align-items: end; --shade: linear-gradient(180deg, rgba(20,22,23,0.25) 0%, rgba(20,22,23,0.2) 40%, rgba(20,22,23,0.92) 100%); }
+body[data-sian="a"] .hero .wrap { padding-block: 60px 44px; }
+body[data-sian="a"] .eyebrow { color: var(--wood); }
+/* B — 예배당 안: 베이지 벽 위, 아치 창 안에 영상 */
+body[data-sian="b"] .hero { color: var(--ink); background: repeating-linear-gradient(90deg, var(--beige) 0 34px, var(--beige-2) 34px 36px); --shade: linear-gradient(180deg, transparent 60%, rgba(38,34,29,0.35)); }
+body[data-sian="b"] .hero { gap: 32px; align-items: center; padding: 44px max(20px, calc((100% - 1080px) / 2)) 56px; }
+body[data-sian="b"] .hero .wrap { padding: 0; order: 1; }
+body[data-sian="b"] .hero-media { position: relative; inset: auto; aspect-ratio: 4 / 5; width: min(100%, 440px); justify-self: center; border-radius: 999px 999px var(--radius) var(--radius); border: 10px solid var(--wood); order: 2; }
+body[data-sian="b"] .hero-text { display: flex; flex-direction: column; gap: 22px; }
+body[data-sian="b"] .eyebrow { color: var(--wood-deep); }
+body[data-sian="b"] .lead { color: var(--muted); }
+@media (min-width: 860px) { body[data-sian="b"] .hero { grid-template-columns: 1.15fr 0.85fr; padding-block: 64px 72px; } body[data-sian="b"] .hero-media { justify-self: end; } }
+body[data-sian="c"] .head .btn { background: var(--wood); color: #1B2A20; }
+body[data-sian="a"] .hero .eyebrow, body[data-sian="a"] h1, body[data-sian="c"] h1 { text-shadow: 0 2px 18px rgba(0,0,0,0.45); }
+/* C — 산 옆: 초록빛이 덮인 영상, 가운데 정렬, 아래는 산 능선 */
+body[data-sian="c"] .hero { min-height: clamp(500px, 56vw, 720px); align-items: center; text-align: center; --shade: linear-gradient(180deg, rgba(22,44,30,0.8), rgba(30,58,40,0.64) 55%, rgba(22,44,30,0.86)); }
+body[data-sian="c"] .hero .wrap { padding-block: 70px 150px; align-items: center; }
+body[data-sian="c"] .eyebrow { color: #E6C79C; }
+body[data-sian="c"] .cta { justify-content: center; }
+body[data-sian="c"] .hero .btn { background: var(--wood); color: #1B2A20; }
+body[data-sian="c"] .hero .btn.line { background: transparent; color: inherit; }
+body[data-sian="c"] .ridge { display: block; }
+body[data-sian="c"] .sound { bottom: 130px; }
+.hero-text { display: contents; }
+
+/* 한눈에 보는 안내 */
+.quick { background: var(--surface); }
+.quick .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); padding-inline: 20px; }
+.quick a { text-decoration: none; padding: 22px 20px 22px 0; display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--line); }
+.quick small { font-size: 13px; letter-spacing: 0.1em; color: var(--muted); }
+.quick b { font: var(--display-w) 22px/1.35 var(--display); letter-spacing: -0.02em; }
+.quick span { color: var(--muted); font-size: 16px;  white-space: nowrap; }
+body[data-sian="a"] .quick { background: var(--tile-2) var(--pattern); }
+body[data-sian="c"] .quick { background: transparent; }
+body[data-sian="c"] .quick .wrap { background: var(--surface); border-radius: var(--radius); margin-top: -64px; position: relative; z-index: 2; box-shadow: 0 14px 40px rgba(22,44,30,0.16); padding-inline: 28px; max-width: 1080px; }
+body[data-sian="c"] .quick a { border-bottom: 0; }
+
+/* 본문 공통 */
+section { padding: 76px 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 24px; margin-bottom: 30px; }
+.sec-head .no { font-size: 13px; letter-spacing: 0.16em; color: var(--second); display: block; margin-bottom: 6px; }
+h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.2; margin: 0; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 30em; }
+.sec-head p.two { max-width: none; }
+.sec-head p.two span { display: block; text-wrap: balance; }
+
+/* 이번 주 말씀 */
+.feature { display: grid; gap: 28px; align-items: center; }
+.player { position: relative; aspect-ratio: 16 / 9; background: #111; border-radius: var(--radius); overflow: hidden; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.feature .k { font-size: 13px; letter-spacing: 0.14em; color: var(--second); }
+.feature h3 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.25; margin: 6px 0 10px; text-wrap: balance; }
+.feature .meta { color: var(--muted); margin: 0 0 20px; }
+@media (min-width: 900px) { .feature { grid-template-columns: 1.5fr 1fr; gap: 44px; } }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 52px 0 22px; }
+.tab { font: 500 17px/1.2 var(--sans); cursor: pointer; border: 0; border-radius: var(--radius); padding: 11px 18px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 20px; }
+.vid { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.vid .th { position: relative; aspect-ratio: 16 / 9; background: var(--line); border-radius: var(--radius); overflow: hidden; }
+.vid .th img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+.vid:hover .th img { transform: scale(1.04); }
+.vid .badge { position: absolute; left: 0; bottom: 0; font-size: 13px; padding: 2px 10px; background: var(--tile); color: #F1EFEA; }
+.vid .badge.praise { background: var(--wood); color: #1D1F20; }
+.vid b { font: var(--display-w) 19px/1.4 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.vid .meta { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.more { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* 처음 오셨나요 */
+.first { background: var(--mount); color: #F3EEE3; position: relative; }
+body[data-sian="a"] .first { background: var(--mount-deep); }
+body[data-sian="b"] .first { background: var(--wood-deep); }
+.first .sec-head p, .first .no { color: #D9CDB6; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid rgba(243,238,227,0.4); padding: 18px 0 8px; display: flex; flex-direction: column; gap: 4px; }
+.steps li::before { content: counter(s, decimal-leading-zero); font: var(--display-w) 15px/1 var(--display); color: var(--wood); letter-spacing: 0.08em; }
+.steps b { font: var(--display-w) 24px/1.35 var(--display); letter-spacing: -0.02em; }
+.steps span { color: #D9CDB6; font-size: 16px; }
+.steps a { text-underline-offset: 5px; }
+.steps .lines span { display: block; text-wrap: balance; }
+
+/* 속회 */
+.sok { margin-top: 44px; padding-top: 28px; border-top: 2px solid rgba(243,238,227,0.4); display: grid; gap: 20px 44px; align-items: center; }
+.sok h3 { font-size: 28px; margin: 0 0 8px; }
+.sok p { margin: 0; color: #D9CDB6; max-width: 32em; }
+.sok ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sok li { font: var(--display-w) 20px/1.3 var(--display); letter-spacing: -0.02em; padding: 16px 18px; border-radius: var(--radius); background: rgba(243,238,227,0.12); box-shadow: inset 3px 0 0 var(--wood); }
+@media (min-width: 860px) { .sok { grid-template-columns: 1.1fr 1fr; } }
+
+/* 이런 교회입니다 */
+.four { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 28px; border-top: 3px solid var(--ink); }
+.four li { padding: 22px 0 26px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.four b { font: var(--display-w) 23px/1.4 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+.four span { color: var(--muted); font-size: 16px; }
+.four li:nth-child(1) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--leaf) 35%, transparent); }
+.four li:nth-child(2) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--wood) 45%, transparent); }
+.four li:nth-child(3) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--leaf) 35%, transparent); }
+.four li:nth-child(4) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--wood) 45%, transparent); }
+.four b { align-self: flex-start; }
+
+.creed { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; margin-top: 30px; }
+.creed h3 { font-size: 15px; letter-spacing: 0.12em; color: var(--second); margin: 0 0 8px; font-family: var(--sans); font-weight: 700; }
+.creed ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.55; }
+.creed small { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.near { color: var(--muted); font-size: 16px; margin: 14px 0 0; max-width: 30em; }
+.way { margin: 22px 0 0; max-width: 34em; display: flex; flex-direction: column; }
+.way dt { font: var(--display-w) 19px/1.4 var(--display); letter-spacing: -0.02em; padding-top: 14px; border-top: 1px solid var(--line); }
+.way dd { margin: 4px 0 16px; color: var(--muted); font-size: 16px; }
+.way dd b { color: var(--ink); }
+
+/* 주보: 왼쪽에 이번 주 주보 버튼, 오른쪽에 지난 주보 보관함 */
+.jubo { display: grid; gap: 32px 44px; align-items: start; }
+.jubo-latest { background: var(--surface); border-radius: var(--radius); padding: 28px 28px 30px; box-shadow: inset 0 4px 0 var(--mount), 0 10px 30px rgba(22,44,30,0.1); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.jubo-latest small { font-size: 13px; letter-spacing: 0.12em; color: var(--second); }
+.jubo-latest b { font: var(--display-w) clamp(26px, 3.4vw, 38px)/1.25 var(--display); letter-spacing: -0.03em; }
+.jubo-latest .btn { margin-top: 16px; }
+.jubo-archive { border-top: 3px solid var(--ink); padding-top: 14px; }
+.jubo-archive-title { font-size: 22px; margin: 0 0 6px; }
+#jubo-archive { display: flex; flex-wrap: wrap; gap: 8px; }
+#jubo-archive h3 { flex: 0 0 100%; font: 700 14px/1.4 var(--sans); letter-spacing: 0.12em; color: var(--second); margin: 14px 0 2px; }
+#jubo-archive a { font: 500 16px/1.2 var(--sans); font-variant-numeric: tabular-nums; text-decoration: none; border-radius: var(--radius); padding: 10px 14px; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+#jubo-archive a:hover { background: var(--mount); color: #F3EEE3; box-shadow: none; }
+.jubo-empty { color: var(--muted); margin: 0; }
+@media (min-width: 860px) { .jubo { grid-template-columns: 1fr 1fr; } }
+
+/* 섬기는 사람들 */
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 24px; border-top: 3px solid var(--ink); }
+.people li { padding: 18px 0 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.people small { font-size: 13px; letter-spacing: 0.12em; color: var(--second); }
+.people b { font: var(--display-w) 24px/1.35 var(--display); letter-spacing: -0.025em; }
+
+/* 소개 */
+.about-grid { display: grid; gap: 36px; }
+.say { font: 500 clamp(22px, 2.8vw, 28px)/1.65 var(--display); letter-spacing: -0.02em; margin: 0; max-width: 22em; }
+.materials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 28px; border-radius: var(--radius); overflow: hidden; }
+.materials div { padding: 16px 14px; min-height: 104px; display: flex; flex-direction: column; justify-content: end; font-size: 14px; line-height: 1.4; }
+.materials b { font-size: 16px; }
+.materials .m1 { background: var(--mount); color: #F3EEE3; }
+.materials .m2 { background: repeating-linear-gradient(90deg, var(--wood) 0 18px, #B58B5C 18px 20px); color: #26221D; }
+.materials .m3 { background: var(--tile) linear-gradient(var(--grout) 1px, transparent 1px) 0 0 / 100% 34px; color: #F1EFEA; }
+.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 20px; align-content: start; }
+.facts dt, .facts dd { padding: 13px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.facts dt { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.facts dd { font-weight: 700; }
+@media (min-width: 860px) { .about-grid { grid-template-columns: 1.2fr 1fr; gap: 60px; } }
+
+/* 교회 채널 */
+.insta { background: var(--surface); border-block: 1px solid var(--line); }
+.channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.channels a { text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 24px 24px 26px; border-radius: var(--radius); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.channels a:hover { box-shadow: inset 0 0 0 2px var(--mount); }
+.channels small { font-size: 13px; letter-spacing: 0.12em; color: var(--second); }
+.channels b { font: var(--display-w) 26px/1.3 var(--display); letter-spacing: -0.03em; }
+.channels em { font: 500 16px/1 var(--sans); font-style: normal; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
+.channels span { color: var(--muted); font-size: 16px; }
+.channels i { font-style: normal; font-weight: 700; color: var(--mount); margin-top: 8px; }
+
+/* 오시는 길 */
+.visit-grid { display: grid; gap: 28px; }
+address { font: var(--display-w) clamp(22px, 3vw, 32px)/1.5 var(--display); font-style: normal; letter-spacing: -0.02em; }
+.tel { font-size: 20px; margin: 8px 0 0; }
+.visit-grid .links { display: flex; flex-wrap: wrap; gap: 12px; align-content: start; }
+.mapbox { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mapbox iframe { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: var(--radius); background: var(--line); }
+@media (min-width: 860px) { .visit-grid { grid-template-columns: 1.2fr 1fr; } }
+
+footer { background: var(--tile) linear-gradient(var(--grout) 1px, transparent 1px) 0 0 / 100% 96px; color: #A4A8A6; padding: 40px 0 48px; font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; }
+footer b { color: #F1EFEA; font-family: var(--display); }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer .legal { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--grout); font-size: 13px; }
+
+/* 시안 고르는 막대 (시안이 정해지면 지웁니다) */
+.sian { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #111; color: #fff; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font: 500 15px/1.2 var(--sans); }
+.sian span { color: #B9B9B9; margin-right: 4px; }
+.sian button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; padding: 10px 16px; background: #2C2C2C; color: #fff; }
+.sian button[aria-pressed="true"] { background: var(--wood); color: #111; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vid .th img { transition: none; } }
+
+/* 휴대전화 */
+@media (max-width: 720px) {
+  body[data-sian="c"] .hero .wrap { padding-block: 48px 200px; }
+  body[data-sian="c"] .sound { bottom: 110px; right: 50%; transform: translateX(50%); white-space: nowrap; }
+  .quick .wrap { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .quick a { padding: 16px 0; }
+  .quick b { font-size: 19px; }
+  .quick span { font-size: 15px; }
+  section { padding: 56px 0; }
+}
+</style>
+</head>
+<body data-sian="c">
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="kmc" src="kmc-logo.jpg" alt="기독교대한감리회 로고" width="30" height="38">광덕중앙감리교회</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#sermon">말씀·찬양</a>
+      <a href="#jubo">주보</a>
+      <a href="#people">섬기는 사람들</a>
+      <a href="#about">교회 소개</a>
+      <a href="#visit">오시는 길</a>
+      <a class="btn" href="#first">처음 오셨나요?</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-media" id="hero-media"><div class="hero-shade"></div></div>
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">만남이 즐거운 교회 · Since 1953</p>
+      <h1>산자락에서,<br>예배하는 교회</h1>
+      <p class="lead">우리가 힘들고 지칠 때, 하나님은 쉼과 위로를 주십니다. 광덕중앙교회는 지역을 섬기며 복음과 봉사의 사역을 감당하는 교회입니다.</p>
+      <div class="cta">
+        <a class="btn" href="#sermon">▶ 이번 주 말씀 듣기</a>
+        <a class="btn line" href="#visit">오시는 길</a>
+      </div>
+    </div>
+  </div>
+  <button class="sound" id="sound" type="button" hidden>홍보영상 소리 켜고 보기</button>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 L150 30 L260 62 L420 12 L560 66 L700 34 L860 76 L1010 26 L1200 68 L1200 120 L0 120Z" fill="#24452F"/>
+    <path d="M0 96 L200 66 L380 92 L600 58 L820 96 L1000 70 L1200 94 L1200 120 L0 120Z" fill="#F3EEE3"/>
+  </svg>
+</div>
+
+<div class="quick">
+  <div class="wrap" id="quick"></div>
+</div>
+
+<main>
+  <section id="sermon">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="no">말씀 · 찬양</span><h2>이번 주 예배</h2></div>
+        <p>유튜브에 새 영상이 올라오면 이곳에도 자동으로 올라옵니다.</p>
+      </div>
+      <div class="feature">
+        <div class="player"><iframe id="player" title="예배 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div>
+          <span class="k" id="now-kind">가장 최근 말씀</span>
+          <h3 id="now-title">비밀이 열리다</h3>
+          <p class="meta" id="now-meta">로마서 16장 25절~27절 · 주일예배 · 김범석 목사</p>
+          <a class="btn line" href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener">유튜브에서 구독하기</a>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="영상 종류">
+        <button class="tab" role="tab" data-kind="sermon" aria-selected="true">말씀</button>
+        <button class="tab" role="tab" data-kind="praise" aria-selected="false">AWG 찬양</button>
+        <button class="tab" role="tab" data-kind="all" aria-selected="false">전체</button>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <div class="more"><a class="btn line" href="https://www.youtube.com/@광덕중앙감리교회/videos" target="_blank" rel="noopener">지난 영상 모두 보기</a></div>
+    </div>
+  </section>
+
+  <section id="jubo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="no">주보</span><h2>이번 주 주보</h2></div>
+        <p class="two"><span>버튼을 누르면 주보가 PDF로 열립니다.</span> <span>지난 주보도 날짜로 찾아볼 수 있습니다.</span></p>
+      </div>
+      <p class="jubo-empty" id="jubo-none">아직 올라온 주보가 없습니다.</p>
+      <div class="jubo" id="jubo-box" hidden>
+        <div class="jubo-latest">
+          <small>가장 최근 주보</small>
+          <b id="jubo-title"></b>
+          <a class="btn" id="jubo-open" target="_blank" rel="noopener">주보 열기 (PDF)</a>
+        </div>
+        <aside class="jubo-archive" aria-label="지난 주보">
+          <h3 class="jubo-archive-title">지난 주보</h3>
+          <div id="jubo-archive"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="first" id="first">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="no">처음 오시는 분께</span><h2>처음 오셨나요?</h2></div>
+        <p class="two"><span>광덕중앙교회는 예수님의 사랑으로 환영합니다.</span> <span>오시기 전에 궁금한 것들을 모았습니다.</span></p>
+      </div>
+      <ol class="steps">
+        <li><b>예배는 언제 드리나요?</b><span id="first-time"></span></li>
+        <li><b>처음 가면 어떻게 하나요?</b><span>새로 오신 분은 1층 식당에서 환대합니다.<br>주일예배 뒤에는 함께 식사합니다.</span></li>
+        <li><b>아이와 함께 가도 되나요?</b><span class="lines"><span>네, 함께 오세요.</span><span>아동부는 주일 대예배와 같은 시간에 어른들과 함께 예배합니다.</span><span>아이들끼리 따로 드리는 예배를 원하시면 미리 전화해 주세요.</span><span>김정수 간사 <a href="tel:010-9962-3442">010-9962-3442</a></span></span></li>
+        <li><b>미리 볼 수 있나요?</b><span><a href="#sermon">지난 예배 영상</a>과 <a href="#visit">오시는 길</a>을 먼저 보고 오세요.</span></li>
+      </ol>
+
+      <div class="sok">
+        <div>
+          <h3>속회</h3>
+          <p>속회는 감리교회의 작은 모임입니다. 등록하시면 한 속회에 속해 함께 말씀을 나누고 서로를 위해 기도합니다. 주일 공동식사 뒤에 속회별로 모입니다.</p>
+        </div>
+        <ul aria-label="속회 이름">
+          <li>안나 속회</li><li>마리아 속회</li><li>드보라 속회</li><li>빌립 속회</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="four">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="no">우리 교회는</span><h2>이런 교회입니다</h2></div>
+      </div>
+      <ul class="four">
+        <li><b>지역과 어르신을 섬기는 교회</b><span>이미용 봉사로 이웃을 섬기고, 어르신들과 추억 여행을 떠납니다.</span></li>
+        <li><b>아이와 어른이 함께 예배하는 교회</b><span>온 세대가 한 예배당에서 함께 예배합니다.</span></li>
+        <li><b>말씀으로 다음세대를 준비하는 교회</b><span>여름성경학교와 겨울캠프로 다음세대를 말씀으로 세웁니다.</span></li>
+        <li><b>문화가 숨 쉬는 교회</b><span>교회 밴드 AWG와 악기 교실, 성탄절 축제가 있습니다.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="no" style="font-size:13px;letter-spacing:0.16em;color:var(--second)">교회 소개</span>
+        <h2 style="margin:6px 0 22px">만남이 즐거운 교회</h2>
+        <p class="say">광덕중앙교회는 지역을 섬기며 한국뿐만 아니라 세계선교를 위해 복음과 봉사의 사역을 감당하고자 합니다.</p>
+        <div class="creed">
+          <div><h3>비전</h3><ol>
+            <li>하나님이 기뻐하시는 교회 <small>롬 12:1-2</small></li>
+            <li>세상의 빛과 소금이 되는 교회 <small>마 5:13-16</small></li>
+            <li>지경을 넓히는 교회 <small>신 19:8</small></li>
+          </ol></div>
+          <div><h3>핵심 가치</h3><ol>
+            <li>하나님의 말씀을 진리로 가르치는 교회</li>
+            <li>거룩한 삶을 위해 기도하고 실천하는 교회</li>
+            <li>감동적인 예배로 하나님을 경험하는 교회</li>
+            <li>영혼구원을 위해 봉사하고 전도하는 교회</li>
+          </ol></div>
+        </div>
+      </div>
+      <dl class="facts">
+        <dt>교단</dt><dd class="kmc-row"><img class="kmc on-bg" src="kmc-logo.jpg" alt="" width="30" height="38">기독교대한감리회</dd>
+        <dt>담임</dt><dd>김범석 목사</dd>
+        <dt>세운 날</dt><dd>1953년 2월 5일</dd>
+        <dt>핵심 사역</dt><dd>말씀 · 영성 · 전도 · 교육 · 문화</dd>
+        <dt>속회</dt><dd>안나 · 마리아 · 드보라 · 빌립</dd>
+        <dt>찬양</dt><dd>AWG 찬양단</dd>
+        <dt>악기 교실</dt><dd>통기타 · 일렉기타 · 베이스 · 피아노 · 드럼</dd>
+        <dt>유튜브</dt><dd><a href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener">광덕중앙감리교회</a></dd>
+        <dt>인스타그램</dt><dd><a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener">@k_sigol_church</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="people">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="no">섬기는 사람들</span><h2>섬기는 사람들</h2></div>
+        <p>광덕중앙교회를 함께 섬기는 분들입니다.</p>
+      </div>
+      <ul class="people">
+        <li><small>담임목사</small><b>김범석 목사</b></li>
+        <li><small>장로</small><b>호영숙 장로</b></li>
+        <li><small>장로</small><b>이완옥 장로</b></li>
+        <li><small>간사</small><b>김정수 간사</b></li>
+        <li><small>반주</small><b>강경부 권사</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="insta" id="insta">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="no">교회 채널</span><h2>온라인에서도 만나요</h2></div></div>
+      <div class="channels">
+        <a href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener"><small>유튜브</small><b>광덕중앙감리교회</b><span>주일·수요예배 말씀과 AWG 찬양을 매주 올립니다.</span><i>구독하러 가기 →</i></a>
+        <a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener"><small>인스타그램</small><b>K-시골 교회 <em>@k_sigol_church</em></b><span>시골 교회의 일상과 웃음을 짧은 영상으로 올립니다.</span><i>팔로우하러 가기 →</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="no">오시는 길</span><h2>광덕면에서 만나요</h2></div></div>
+      <div class="visit-grid">
+        <div><address id="addr"></address><p class="tel" id="tel"></p><p class="near">가까운 곳: 광덕면사무소, 공원주유소. 천안공원 버스 정류장이 교회 가까이에 있습니다.</p>
+          <dl class="way">
+            <dt>차로 오실 때</dt><dd>교회에는 차로 오시는 것이 가장 편합니다.</dd>
+            <dt>농촌택시로 오실 때</dt><dd>행정리나 광덕면 안에서 오신다면 농촌택시를 타고 <b>6번 정류장</b>에서 내리세요. 농촌택시는 천안시가 광덕면에서 운영하는, 전화로 부르는 택시입니다. <a href="tel:041-415-8000">041-415-8000</a>으로 전화해 타는 정류장 번호와 내릴 정류장 번호(6번)를 말하면 됩니다. 요금은 무료이고, 오전 7시부터 오후 8시까지 다닙니다.</dd>
+            <dt>교회 차량이 필요하실 때</dt><dd>오시기 어려운 분은 교회에서 차량으로 모시러 갑니다. 교회 <a href="tel:041-567-0422">041-567-0422</a> 또는 담임목사 <a href="tel:010-2824-8894">010-2824-8894</a>로 미리 문의해 주세요.</dd>
+          </dl></div>
+        <div class="mapbox">
+          <iframe title="광덕중앙교회 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EB%8F%99%EB%82%A8%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%A9%B4%20%EA%B4%91%EB%8D%95%EB%A1%9C%20220&amp;output=embed&amp;hl=ko&amp;z=15"></iframe>
+        <div class="links">
+          <a class="btn" id="map-naver" target="_blank" rel="noopener">네이버 지도로 보기</a>
+          <a class="btn line" id="map-kakao" target="_blank" rel="noopener">카카오맵으로 보기</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-id"><img class="kmc" src="kmc-logo.jpg" alt="기독교대한감리회 로고" width="44" height="56"><div><b>기독교대한감리회 광덕중앙교회</b> · Kwangduck Central Methodist Church<br><span id="foot-addr"></span></div></div>
+    <nav aria-label="교회 채널">
+      <a href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://cafe.naver.com/kwangduckcentral" target="_blank" rel="noopener">예전 네이버 카페</a>
+    </nav>
+  </div>
+  <div class="wrap legal"><span>© 광덕중앙감리교회</span><span>이 사이트에 실린 전화번호와 메일 주소를 무단으로 수집하는 것을 거부합니다.</span></div>
+</footer>
+
+<script>
+/* ───────── 교회 정보: 바뀌면 여기만 고치면 됩니다 ───────── */
+const CHURCH = {
+  channelId: "UCoBF31a-MMfWuARZ-SDl_dw",
+  promoVideo: "N887CQjBL10",            // 첫 화면에 까는 홍보영상 (유튜브 영상 ID)
+  address: "충남 천안시 동남구 광덕면 광덕로 220",
+  zip: "31222",
+  phone: "041-567-0422",
+  pastorPhone: "010-2824-8894",          // 담임목사 김범석
+  pastorEmail: "kbs314@hanmail.net",
+  services: [
+    { day: "주일예배", time: "오전 10시 30분" },
+    { day: "수요예배", time: "오후 7시 30분" },
+    { day: "새벽예배", time: "오전 5시 20분" }
+  ]
+};
+
+/* videos.json을 못 읽을 때 쓰는 기본 목록 */
+const SEED = [
+  ["0xv9WBA3WtQ", "비밀이 열리다, 로마서 16장 25절~27절, 광덕중앙교회 주일예배 말씀, 김범석목사(20261220)", "2026-12-20"],
+  ["IB9o0xkfVyU", "20261220 광덕중앙교회 주일예배 AWG찬양", "2026-12-20"],
+  ["ydGi3vKYYz4", "창조주 하나님, 욥기 39장 1절~30절, 광덕중앙교회 수요예배, 김범석목사, 20261216", "2026-12-16"],
+  ["Busao1tW4UI", "20261216 광덕중앙교회 수요예배 AWG찬양", "2026-12-16"]
+].map(([id, title, published]) => ({ id, title, published }));
+
+const $ = (id) => document.getElementById(id);
+
+/* 유튜브 제목에서 설교 제목·본문·예배 종류를 읽어 냅니다 */
+function parse(v) {
+  const raw = v.title;
+  const kind = /찬양/.test(raw) ? "praise" : "sermon";
+  const service = /수요/.test(raw) ? "수요예배" : /주일/.test(raw) ? "주일예배" : /새벽/.test(raw) ? "새벽예배" : "";
+  let name = "", scripture = "";
+  const parts = raw.replace(/[(\[]?\b20\d{6}\b[)\]]?/g, " ").split(/[,，]/).map((s) => s.trim().replace(/[.。]+$/, ""));
+  for (let p of parts) {
+    p = p.replace(/광덕중앙(감리)?교회/g, "").replace(/(주일|수요|새벽|금요)\s*예배/g, "").replace(/^\s*말씀\s*$/, "").replace(/김범석\s*목사/g, "").replace(/[()]/g, "").trim();
+    if (!p) continue;
+    if (/\d+\s*(장|편)/.test(p)) { if (!scripture) scripture = p.replace(/(\D)(\d)/, "$1 $2").replace(/\s+/g, " ").replace(/장(\d)/, "장 $1"); }
+    else if (!name) name = p;
+  }
+  if (kind === "praise") name = (service || "예배") + " AWG 찬양";
+  if (!name) name = scripture || raw;
+  const d = v.published ? new Date(v.published) : null;
+  const date = d && !isNaN(d) ? `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.` : "";
+  return { ...v, kind, service, name, scripture: kind === "sermon" && name !== scripture ? scripture : "", date };
+}
+
+let videos = SEED.map(parse);
+let filter = "sermon";
+
+function show(v, autoplay) {
+  $("player").src = `https://www.youtube.com/embed/${v.id}?rel=0${autoplay ? "&autoplay=1" : ""}`;
+  $("now-kind").textContent = v.kind === "praise" ? "AWG 찬양" : "말씀";
+  $("now-title").textContent = v.name;
+  $("now-meta").textContent = [v.scripture, v.service, v.kind === "sermon" ? "김범석 목사" : "", v.date].filter(Boolean).join(" · ");
+  if (autoplay) $("sermon").scrollIntoView();
+}
+
+function renderGrid() {
+  const grid = $("grid");
+  grid.textContent = "";
+  for (const v of videos.filter((v) => filter === "all" || v.kind === filter).slice(0, 12)) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "vid"; b.type = "button";
+    b.innerHTML = `<span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><span class="badge ${v.kind}"></span></span><b></b><span class="meta"></span>`;
+    b.querySelector(".badge").textContent = v.kind === "praise" ? "찬양" : (v.service || "말씀");
+    b.querySelector("b").textContent = v.name;
+    b.querySelector(".meta").textContent = [v.scripture, v.date].filter(Boolean).join(" · ");
+    b.addEventListener("click", () => show(v, true));
+    li.append(b); grid.append(li);
+  }
+}
+
+function renderLatest() {
+  const s = videos.find((v) => v.kind === "sermon") || videos[0];
+  if (s) { show(s, false); $("now-kind").textContent = "가장 최근 말씀"; }
+}
+
+function renderInfo() {
+  const q = $("quick");
+  const cell = (small, big, sub, href) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.innerHTML = "<small></small><b></b><span></span>";
+    a.children[0].textContent = small; a.children[1].textContent = big; a.children[2].textContent = sub;
+    q.append(a);
+  };
+  for (const s of CHURCH.services) cell("예배", s.day, s.time || "시간은 교회로 문의해 주세요", "#first");
+  cell("오시는 길", "광덕로 220", "천안 광덕면 · 지도 보기 →", "#visit");
+  $("first-time").innerHTML = CHURCH.services.map((s) => s.day + " " + s.time).join("<br>") + "<br>문의 " + CHURCH.phone;
+  $("addr").textContent = CHURCH.address;
+  $("foot-addr").textContent = "(" + CHURCH.zip + ") " + CHURCH.address + " · " + CHURCH.phone;
+  $("tel").innerHTML = `교회 <a href="tel:${CHURCH.phone}">${CHURCH.phone}</a><br>담임목사 김범석 <a href="tel:${CHURCH.pastorPhone}">${CHURCH.pastorPhone}</a><br>메일 <a href="mailto:${CHURCH.pastorEmail}">${CHURCH.pastorEmail}</a>`;
+  const query = encodeURIComponent("광덕중앙교회 " + CHURCH.address);
+  $("map-naver").href = "https://map.naver.com/p/search/" + query;
+  $("map-kakao").href = "https://map.kakao.com/?q=" + query;
+}
+
+/* 첫 화면 홍보영상: 소리 없이 자동 재생·반복. 움직임을 줄이도록 설정한 기기에서는 정지 화면만 보여 줍니다. */
+function heroVideo() {
+  const id = CHURCH.promoVideo, box = $("hero-media");
+  if (!id) return;
+  box.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+  $("sound").hidden = false;
+  $("sound").onclick = () => show({ id, kind: "promo", name: "광덕중앙감리교회 홍보영상", scripture: "", service: "", date: "" }, true);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const f = document.createElement("iframe");
+  f.title = "교회 홍보영상"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+  f.allow = "autoplay; encrypted-media";
+  f.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1`;
+  box.prepend(f);
+}
+
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  filter = t.dataset.kind;
+  document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+  renderGrid();
+}));
+
+renderInfo(); heroVideo(); renderLatest(); renderGrid();
+
+/* 주보: jubo/list.json에 적힌 PDF를 최신순으로 쌓아 두고, 버튼을 누르면 PDF가 열립니다 */
+const juboLabel = (s) => { const [y, m, day] = s.split("-").map(Number); return `${y}년 ${m}월 ${day}일`; };
+const juboUrl = (it) => "jubo/" + encodeURIComponent(it.file) + (it.page > 1 ? "#page=" + it.page : "");
+fetch("jubo/list.json", { cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((d) => {
+    const items = (d.items || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+    if (!items.length) return;
+    $("jubo-box").hidden = false; $("jubo-none").hidden = true;
+    $("jubo-title").textContent = juboLabel(items[0].date) + " 주보";
+    $("jubo-open").href = juboUrl(items[0]);
+    const box = $("jubo-archive");
+    const past = items.slice(1);
+    if (!past.length) { document.querySelector(".jubo-archive").hidden = true; return; }
+    let year = "";
+    for (const it of past) {
+      const y = it.date.slice(0, 4);
+      if (y !== year) { year = y; const h = document.createElement("h3"); h.textContent = y + "년"; box.append(h); }
+      const a = document.createElement("a");
+      const [, m, day] = it.date.split("-").map(Number);
+      a.textContent = `${m}월 ${day}일`;
+      a.href = juboUrl(it); a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", juboLabel(it.date) + " 주보 PDF 열기");
+      box.append(a);
+    }
+  })
+  .catch(() => {});
+
+/* 자동 갱신된 목록(videos.json)이 있으면 그것으로 바꿉니다 */
+fetch("videos.json", { cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((d) => { if (Array.isArray(d.videos) && d.videos.length) { videos = d.videos.map(parse); renderLatest(); renderGrid(); } })
+  .catch(() => {});
+</script>
+</body>
+</html>
