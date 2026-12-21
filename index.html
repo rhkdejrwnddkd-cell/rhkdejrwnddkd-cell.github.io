@@ -221,14 +221,11 @@ body[data-sian="b"] .first { background: var(--wood-deep); }
 
 /* 이런 교회입니다 */
 .four { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 28px; border-top: 3px solid var(--ink); }
-.four li { padding: 22px 0 26px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-.four b { font: var(--display-w) 23px/1.4 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
-.four span { color: var(--muted); font-size: 16px; }
-.four li:nth-child(1) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--leaf) 35%, transparent); }
-.four li:nth-child(2) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--wood) 45%, transparent); }
-.four li:nth-child(3) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--leaf) 35%, transparent); }
-.four li:nth-child(4) b { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--wood) 45%, transparent); }
-.four b { align-self: flex-start; }
+.four li { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
+.four b { font: var(--display-w) 23px/1.5 var(--display); letter-spacing: -0.025em; display: inline; padding: 0 2px; margin-left: -2px; background: linear-gradient(transparent 58%, var(--mark) 58% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.four span { display: block; margin-top: 8px; color: var(--muted); font-size: 16px; }
+.four li:nth-child(odd) { --mark: color-mix(in srgb, var(--leaf) 35%, transparent); }
+.four li:nth-child(even) { --mark: color-mix(in srgb, var(--wood) 45%, transparent); }
 
 .creed { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; margin-top: 30px; }
 .creed h3 { font-size: 15px; letter-spacing: 0.12em; color: var(--second); margin: 0 0 8px; font-family: var(--sans); font-weight: 700; }
