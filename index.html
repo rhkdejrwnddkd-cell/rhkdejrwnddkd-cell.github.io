@@ -278,8 +278,17 @@ footer .legal { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(-
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vid .th img { transition: none; } }
 
+/* 휴대전화 아래쪽에 늘 떠 있는 바로 가기 */
+.dock { display: none; }
+
 /* 휴대전화 */
 @media (max-width: 720px) {
+  .dock { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); box-shadow: 0 -1px 0 var(--line), 0 -8px 24px rgba(22,44,30,0.1); }
+  .dock a { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 8px; border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .dock a.main { background: var(--mount); color: #F3EEE3; box-shadow: none; }
+  .dock b { font: 700 17px/1.25 var(--sans); }
+  .dock small { font-size: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .four { grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .four b { font-size: 18px; }
   .four span { font-size: 14px; }
@@ -514,6 +523,11 @@ footer .legal { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(-
     </div>
   </section>
 </main>
+
+<nav class="dock" aria-label="바로 가기">
+  <a href="tel:041-567-0422"><b>전화하기</b><small>041-567-0422</small></a>
+  <a class="main" href="#visit"><b>오시는 길</b><small>주일 오전 10시 30분</small></a>
+</nav>
 
 <footer>
   <div class="wrap">
