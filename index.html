@@ -336,11 +336,21 @@ address { font: var(--display-w) clamp(22px, 3vw, 32px)/1.5 var(--display); font
 .mapbox iframe { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: var(--radius); background: var(--line); }
 @media (min-width: 860px) { .visit-grid { grid-template-columns: 1.2fr 1fr; } }
 
-footer { background: var(--tile); color: #A4A8A6; padding: 40px 0 48px; font-size: 15px; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; }
+footer { background: var(--tile); color: #A4A8A6; padding: 48px 0 48px; font-size: 15px; }
+.foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px 40px; }
 footer b { color: #F1EFEA; font-family: var(--display); }
-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-footer .legal { margin-top: 22px; padding-top: 16px; font-size: 13px; }
+footer h3 { margin: 0 0 12px; font: 700 13px/1.4 var(--sans); letter-spacing: 0.12em; color: #F1EFEA; }
+footer nav + h3 { margin-top: 26px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+footer a { color: inherit; }
+.foot-info { margin: 0; display: grid; gap: 8px; }
+.foot-main .foot-info { margin-top: 20px; }
+.foot-info > div { display: grid; grid-template-columns: 5em 1fr; gap: 10px; }
+.foot-info dt { color: #7E8482; }
+.foot-info dd { margin: 0; color: #D5D8D5; }
+footer .legal { margin-top: 36px; font-size: 13px; line-height: 1.7; color: #7E8482; }
+footer .legal p { margin: 0 0 6px; max-width: 60em; }
+@media (max-width: 720px) { .foot-grid { grid-template-columns: 1fr; gap: 30px; } }
 
 /* 시안 고르는 막대 (시안이 정해지면 지웁니다) */
 .sian { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #111; color: #fff; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font: 500 15px/1.2 var(--sans); }
@@ -602,15 +612,46 @@ footer .legal { margin-top: 22px; padding-top: 16px; font-size: 13px; }
 </nav>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-id"><img class="kmc" src="kmc-logo.jpg" alt="기독교대한감리회 로고" width="44" height="56"><div><b>기독교대한감리회 광덕중앙교회</b> · Kwangduck Central Methodist Church<br><span id="foot-addr"></span></div></div>
-    <nav aria-label="교회 채널">
-      <a href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener">유튜브</a>
-      <a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener">인스타그램</a>
-      <a href="https://cafe.naver.com/kwangduckcentral" target="_blank" rel="noopener">예전 네이버 카페</a>
-    </nav>
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-main">
+      <div class="foot-id"><img class="kmc" src="kmc-logo.jpg" alt="기독교대한감리회 로고" width="44" height="56"><div><b>기독교대한감리회 광덕중앙교회</b><br>Kwangduck Central Methodist Church</div></div>
+      <dl class="foot-info">
+        <div><dt>담임목사</dt><dd>김범석</dd></div>
+        <div><dt>주소</dt><dd id="foot-addr"></dd></div>
+        <div><dt>전화</dt><dd><a href="tel:0415670422">041-567-0422</a></dd></div>
+        <div><dt>메일</dt><dd><a href="mailto:kbs314@hanmail.net">kbs314@hanmail.net</a></dd></div>
+      </dl>
+    </div>
+    <div class="foot-col">
+      <h3>예배 시간</h3>
+      <dl class="foot-info">
+        <div><dt>주일예배</dt><dd>주일 오전 10시 30분</dd></div>
+        <div><dt>수요예배</dt><dd>수요일 오후 7시 30분</dd></div>
+        <div><dt>새벽예배</dt><dd>오전 5시 20분</dd></div>
+      </dl>
+    </div>
+    <div class="foot-col">
+      <h3>바로가기</h3>
+      <nav aria-label="바로가기">
+        <a href="#sermon">말씀·찬양</a>
+        <a href="#first">처음 오셨나요?</a>
+        <a href="#about">교회 소개</a>
+        <a href="#people">섬기는 사람들</a>
+        <a href="#visit">오시는 길</a>
+      </nav>
+      <h3>교회 채널</h3>
+      <nav aria-label="교회 채널">
+        <a href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener">유튜브</a>
+        <a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener">인스타그램</a>
+        <a href="https://cafe.naver.com/kwangduckcentral" target="_blank" rel="noopener">예전 네이버 카페</a>
+      </nav>
+    </div>
   </div>
-  <div class="wrap legal"><span>© 광덕중앙감리교회</span><span>이 사이트에 실린 전화번호와 메일 주소를 무단으로 수집하는 것을 거부합니다.</span></div>
+  <div class="wrap legal">
+    <p>© <span id="foot-year">2026</span> 광덕중앙감리교회. 이 사이트의 글과 사진, 영상의 저작권은 광덕중앙감리교회에 있습니다.</p>
+    <p>이 사이트는 회원 가입을 받지 않으며 방문하신 분의 개인정보를 모으지 않습니다. 예배 영상과 지도는 유튜브와 구글 지도가 제공하며, 볼 때에는 각 서비스의 방침이 적용됩니다.</p>
+    <p>이 사이트에 실린 전화번호와 메일 주소를 무단으로 수집하는 것을 거부하며, 이를 어기면 정보통신망법에 따라 처벌받을 수 있습니다.</p>
+  </div>
 </footer>
 
 <script>
@@ -720,7 +761,8 @@ function renderInfo() {
   cell("오시는 길", "광덕로 220", "천안 광덕면 · 지도 보기 →", "#visit");
   $("first-time").innerHTML = CHURCH.services.map((s) => s.day + " " + s.time).join("<br>") + "<br>문의 " + CHURCH.phone;
   $("addr").textContent = CHURCH.address;
-  $("foot-addr").textContent = "(" + CHURCH.zip + ") " + CHURCH.address + " · " + CHURCH.phone;
+  $("foot-addr").textContent = "(" + CHURCH.zip + ") " + CHURCH.address;
+  $("foot-year").textContent = new Date().getFullYear();
   $("tel").innerHTML = `교회 <a href="tel:${CHURCH.phone}">${CHURCH.phone}</a><br>담임목사 김범석 <a href="tel:${CHURCH.pastorPhone}">${CHURCH.pastorPhone}</a><br>메일 <a href="mailto:${CHURCH.pastorEmail}">${CHURCH.pastorEmail}</a>`;
   const query = encodeURIComponent("광덕중앙교회 " + CHURCH.address);
   $("map-naver").href = "https://map.naver.com/p/search/" + query;
