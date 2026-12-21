@@ -132,8 +132,26 @@ body[data-sian="b"] .head .kmc, body[data-sian="b"] .kmc.on-bg, body[data-sian="
 
 /* 첫 화면: 홍보영상 */
 .hero { position: relative; color: #F4F1EA; display: grid; }
-.head .brand, .head nav, .hero-text { transition: opacity .35s ease; }
-.fonts-wait .head .brand, .fonts-wait .head nav, .fonts-wait .hero-text { opacity: 0; }
+/* 등장 효과: 첫 화면은 차례로 떠오르고, 아래 구역은 화면에 들어올 때 떠오릅니다 */
+.head .brand, .head nav { transition: opacity .5s ease; }
+.fonts-wait .head .brand, .fonts-wait .head nav { opacity: 0; }
+.hero-text > * { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.hero-text > :nth-child(2) { transition-delay: .12s; }
+.hero-text > :nth-child(3) { transition-delay: .26s; }
+.hero-text > :nth-child(4) { transition-delay: .4s; }
+.fonts-wait .hero-text > * { opacity: 0; transform: translateY(18px); }
+.hero-media { animation: hero-in 1.6s ease both; }
+@keyframes hero-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+.hero-media iframe { opacity: 0; transition: opacity 1.4s ease; }
+.hero-media iframe.on { opacity: 1; }
+.player .poster, .grid img { animation: fade-in .7s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > *, .reveal, .hero-media, .hero-media iframe, .player .poster, .grid img { transition: none !important; animation: none !important; transform: none !important; }
+  .reveal { opacity: 1; }
+}
 .player .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: #111 center/cover; display: grid; place-items: center; }
 .player .poster[hidden] { display: none; }
 .player .poster::after { content: ""; width: 76px; height: 76px; border-radius: 50%; background: rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/38px no-repeat; transition: transform .2s ease, background-color .2s ease; }
@@ -719,6 +737,7 @@ function heroVideo() {
   f.title = "교회 홍보영상"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
   f.allow = "autoplay; encrypted-media";
   f.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1`;
+  f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 900));   // 사진에서 영상으로 서서히 바뀝니다
   const start = () => setTimeout(() => box.prepend(f), 600);   // 글자와 사진이 먼저 뜬 뒤에 영상을 불러옵니다
   if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
 }
@@ -730,6 +749,14 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
 }));
 
 renderInfo(); heroVideo(); renderLatest(); renderGrid();
+
+/* 구역이 화면에 들어올 때 부드럽게 떠오르게 합니다 */
+(function () {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const els = document.querySelectorAll(".quick, main section > .wrap > *");
+  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add("reveal"); io.observe(el); } });
+})();
 
 /* 주보: jubo/list.json에 적힌 PDF를 최신순으로 쌓아 두고, 버튼을 누르면 PDF가 열립니다 */
 const juboLabel = (s) => { const [y, m, day] = s.split("-").map(Number); return `${y}년 ${m}월 ${day}일`; };
