@@ -486,6 +486,16 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
   .quick span { font-size: 15px; }
   section { padding: 56px 0; }
 }
+/* 속회 팻말 */
+.sok ul.signs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; align-items: end; max-width: 520px; margin-inline: auto; width: 100%; }
+.sok ul.signs li { position: relative; padding: 0; background: none; box-shadow: none; border-radius: 0; container-type: inline-size; filter: drop-shadow(0 8px 8px rgba(0,0,0,0.28)); }
+.sok ul.signs img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+.sok ul.signs span { position: absolute; left: 51.5%; top: 32.2%; transform: translate(-50%, -50%); white-space: nowrap; color: #4A3426; font: var(--display-w) 14cqw/1.2 var(--display); letter-spacing: -0.03em; }
+.sok ul.signs .sg2 span { top: 40%; left: 48.6%; }
+.sok ul.signs .sg3 span { top: 31.5%; left: 51%; transform: translate(-50%, -50%) rotate(-5deg); }
+.sok ul.signs .sg4 span { top: 27.8%; left: 47.5%; }
+@supports not (container-type: inline-size) { .sok ul.signs span { font-size: 24px; } }
+@media (max-width: 720px) { .sok ul.signs { gap: 4px 14px; max-width: 380px; } }
 </style>
 </head>
 <body data-sian="c">
@@ -593,8 +603,11 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
           <h3>속회</h3>
           <p>속회는 감리교회의 작은 모임입니다. 주일 점심을 함께한 뒤 속회별로 모여 이야기를 나누고 서로를 위해 기도합니다. 교회에 등록하시면 한 속회와 함께하실 수 있습니다.</p>
         </div>
-        <ul aria-label="속회 이름">
-          <li>안나 속회</li><li>마리아 속회</li><li>드보라 속회</li><li>빌립 속회</li>
+        <ul class="signs" aria-label="속회 이름">
+          <li class="sg1"><img src="char/sign-1.webp" alt="" width="440" height="463" loading="lazy" decoding="async"><span>안나 속회</span></li>
+          <li class="sg2"><img src="char/sign-2.webp" alt="" width="440" height="526" loading="lazy" decoding="async"><span>마리아 속회</span></li>
+          <li class="sg3"><img src="char/sign-3.webp" alt="" width="440" height="466" loading="lazy" decoding="async"><span>드보라 속회</span></li>
+          <li class="sg4"><img src="char/sign-4.webp" alt="" width="440" height="448" loading="lazy" decoding="async"><span>빌립 속회</span></li>
         </ul>
       </div>
     </div>
