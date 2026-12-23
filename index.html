@@ -51,6 +51,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preload" as="image" href="https://i.ytimg.com/vi/N887CQjBL10/hqdefault.jpg">
+<link rel="preload" as="image" href="char/ridge.webp" type="image/webp">
+<link rel="preload" as="image" href="char/jesus-open.webp" type="image/webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap&text=%20%21%3F%EA%B0%80%EA%B5%90%EA%B5%AC%EA%B7%B8%EA%B8%B0%EB%8A%94%EB%8B%A8%EB%8D%B0%EB%8F%85%EB%AF%BF%EB%B0%8C%EB%B3%B4%EB%B4%90%EB%B6%80%EC%95%88%EC%95%BC%EC%96%B4%EC%97%90%EC%97%AC%EC%9D%B4%EC%9D%BC%EC%9E%AC%EC%A7%80%ED%84%B0%ED%9A%8C">
 <script>
@@ -136,18 +138,18 @@ body[data-sian="b"] .head .kmc, body[data-sian="b"] .kmc.on-bg, body[data-sian="
 /* 등장 효과: 첫 화면은 차례로 떠오르고, 아래 구역은 화면에 들어올 때 떠오릅니다 */
 .head .brand, .head nav { transition: opacity .5s ease; }
 .fonts-wait .head .brand, .fonts-wait .head nav { opacity: 0; }
-.hero-text > * { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.hero-text > * { transition: opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
 .hero-text > :nth-child(2) { transition-delay: .12s; }
 .hero-text > :nth-child(3) { transition-delay: .26s; }
 .hero-text > :nth-child(4) { transition-delay: .4s; }
 .fonts-wait .hero-text > * { opacity: 0; transform: translateY(18px); }
-.hero-media { animation: hero-in 1.6s ease both; }
+.hero-media { animation: hero-in .5s ease both; }
 @keyframes hero-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 .hero-media iframe { opacity: 0; transition: opacity 1.4s ease; }
 .hero-media iframe.on { opacity: 1; }
-.player .poster, .grid img { animation: fade-in .7s ease both; }
+.player .poster, .grid img { animation: fade-in .25s ease both; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-text > *, .reveal, .hero-media, .hero-media iframe, .player .poster, .grid img { transition: none !important; animation: none !important; transform: none !important; }
@@ -171,7 +173,7 @@ h1 { font-size: clamp(40px, 7.6vw, 92px); line-height: 1.08; margin: 0; text-wra
 .ridge { display: none; position: absolute; left: 0; right: 0; bottom: -1px; height: 320px; overflow: hidden; pointer-events: none; }
 .ridge img { position: absolute; left: 50%; bottom: 0; width: max(100%, 1900px); max-width: none; height: auto; transform: translateX(-50%); }
 .ridge::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(rgba(243,238,227,0), #F3EEE3 78%); }
-@media (max-width: 720px) { .ridge img { width: 1500px; left: -150px; transform: none; } }
+@media (max-width: 720px) { .ridge img { width: 1500px; left: -385px; transform: none; } }
 
 /* A — 외벽: 영상이 화면 가득, 글은 왼쪽 아래 큰 고딕 */
 body[data-sian="a"] .hero { min-height: clamp(480px, 54vw, 700px); align-items: end; --shade: linear-gradient(180deg, rgba(20,22,23,0.25) 0%, rgba(20,22,23,0.2) 40%, rgba(20,22,23,0.92) 100%); }
@@ -243,6 +245,9 @@ h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.2; margin: 0; text-wrap
 .vid .meta { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .more { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
 .grid-more { display: none; }
+.grid:not(.open) li:nth-child(n+7) { display: none; }
+.grid-more:not([hidden]) { display: inline-flex; margin-top: 34px; }
+.grid-more:not([hidden]) + .more { display: none; }
 
 /* 처음 오셨나요 */
 .first { background: var(--mount); color: #F3EEE3; position: relative; }
@@ -369,6 +374,21 @@ body[data-cast="a"] .cast-a, body[data-cast="b"] .cast-b, body[data-cast="c"] .c
 @media (min-width: 960px) { .four { grid-template-columns: repeat(4, 1fr); } }
 .four .scene { display: block; height: 150px; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; margin: 4px 0 16px; pointer-events: none; user-select: none; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-origin: 30% 100%; }
 .four li:hover .scene { transform: translateY(-4px) rotate(-1.2deg); }
+@media (min-width: 721px) and (max-width: 1019px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1020px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 0 24px; } .steps b { font-size: 22px; } #first .reach { width: 280px; max-width: none; left: 34px; } #first .steps li:nth-child(2)::after { width: 300px; left: 34px; } }
+.mini { position: absolute; z-index: 1; pointer-events: none; user-select: none; line-height: 0; }
+.mini img { display: block; width: 100%; height: auto; position: relative; }
+.mini::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: -5px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(27,42,32,0.42) 0%, rgba(27,42,32,0.16) 55%, transparent 75%); filter: blur(1.5px); }
+.people { position: relative; }
+.mini-people { right: 10px; bottom: calc(100% + 1px); width: 78px; }
+#people .sec-head p { padding-right: 104px; }
+.about-grid > div:first-child { position: relative; }
+.mini-about { right: 4px; top: -18px; width: 92px; }
+@media (max-width: 720px) {
+  .mini-people { width: 62px; right: 6px; }
+  #people .sec-head p { padding-right: 76px; }
+  .mini-about { width: 70px; top: -10px; right: 0; }
+}
 /* 입체감: 버튼·카드·칩 */
 .btn { box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 8px 18px rgba(0,0,0,0.16); transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(0,0,0,0.2), 0 14px 26px rgba(0,0,0,0.2); }
@@ -389,13 +409,14 @@ body[data-sian="c"] .quick .wrap { box-shadow: 0 1px 0 rgba(255,255,255,0.9) ins
 .n3 { left: 99%; top: 42%; transform: rotate(-4deg); font-size: 31px; }
 .n4 { right: 100%; top: 64%; transform: rotate(5deg); color: #24452F; }
 @media (max-width: 720px) { .glass-wrap { margin: 14px auto -56px; width: 92%; padding-top: 22px; } .note { font-size: 21px; } .note::after { height: 5px; } .n1 { right: auto; left: 2%; top: 0; transform: rotate(-5deg); } .n3 { left: auto; right: 2%; top: 2px; font-size: 22px; transform: rotate(4deg); } .n2, .n4 { display: none; } }
+@media (max-width: 720px) { .glass-wrap { padding-top: 56px; } .glass-wrap .n4 { display: block; right: auto; left: 50%; top: 30px; font-size: 20px; transform: translateX(-50%) rotate(-2deg); } }
 .world { display: block; overflow: hidden; background: var(--bg); line-height: 0; margin-top: -20px; }
 .world img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
 @media (max-width: 720px) {
   .four .scene { height: 96px; margin-bottom: 12px; }
   .world img { width: auto; height: 132px; max-width: none; animation: world-walk 46s ease-in-out infinite alternate; }
 }
-@keyframes world-walk { from { transform: translateX(0); } to { transform: translateX(calc(-100% + 100vw)); } }
+@keyframes world-walk { from { transform: translateX(calc(-100% + 100vw)); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .world img { animation: none !important; transform: translateX(calc(-100% + 100vw)); } .four .scene { transition: none; } }
 @media (prefers-reduced-motion: reduce) and (min-width: 721px) { .world img { transform: none; } }
 footer { background: var(--tile); color: #A4A8A6; padding: 48px 0 48px; font-size: 15px; }
@@ -445,6 +466,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
   .grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
   .grid:not(.open) li:nth-child(n+5) { display: none; }
   .grid-more:not([hidden]) { display: block; width: 100%; margin-top: 22px; text-align: center; }
+  .more .btn { width: 100%; justify-content: center; }
   .vid { gap: 7px; }
   .vid b { font-size: 16px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .vid .meta { font-size: 13px; }
@@ -491,8 +513,8 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
     </div>
   </div>
   <button class="sound" id="sound" type="button" hidden>홍보영상 소리 켜고 보기</button>
-  <div class="ridge" aria-hidden="true"><img src="char/ridge.png" alt="" width="2200" height="285" decoding="async"></div>
-  <div class="cast cast-a" aria-hidden="true"><img class="c1" src="char/jesus-open.png" alt="" width="234" height="335"><img class="c2" src="char/peter.png" alt="" width="183" height="326"><img class="c3" src="char/john.png" alt="" width="181" height="311"></div>
+  <div class="ridge" aria-hidden="true"><img src="char/ridge.webp" alt="" width="2200" height="285" decoding="async"></div>
+  <div class="cast cast-a" aria-hidden="true"><img class="c1" src="char/jesus-open.webp" alt="" width="234" height="335"><img class="c2" src="char/peter.webp" alt="" width="183" height="326"><img class="c3" src="char/john.webp" alt="" width="181" height="311"></div>
 </div>
 
 <div class="quick">
@@ -504,7 +526,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
     <div class="wrap">
       <div class="sec-head">
         <div><span class="no">말씀 · 찬양</span><h2>이번 주 예배</h2></div>
-        <p>유튜브에 새 영상이 올라오면 이곳에도 자동으로 올라옵니다.</p>
+        <p>예배가 어떤 분위기인지 영상으로 먼저 만나 보세요.</p>
       </div>
       <div class="feature">
         <div class="player"><iframe id="player" title="예배 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="poster" id="player-poster" aria-label="영상 재생"></button></div>
@@ -552,19 +574,19 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
     <div class="wrap">
       <div class="sec-head">
         <div><span class="no">처음 오시는 분께</span><h2>처음 오셨나요?</h2></div>
-        <p class="two"><span>광덕중앙교회는 예수님의 사랑으로 환영합니다.</span> <span>오시기 전에 궁금한 것들을 모았습니다.</span></p>
+        <p class="two"><span>교회가 처음이셔도, 오랜만이셔도 반갑습니다.</span> <span>오시기 전에 궁금하실 것들을 모았습니다.</span></p>
       </div>
       <ol class="steps">
         <li><b>예배는 언제 드리나요?</b><span id="first-time"></span></li>
-        <li><b>처음 가면 어떻게 하나요?</b><span>새로 오신 분은 1층 식당에서 환대합니다.<br>주일예배 뒤에는 함께 식사합니다.</span><img class="reach" src="char/jesus-reach.png" alt="" width="900" height="654" loading="lazy" decoding="async" aria-hidden="true"></li>
-        <li><b>아이와 함께 가도 되나요?</b><span class="lines"><span>네, 함께 오세요.</span><span>아동부는 주일 대예배와 같은 시간에 어른들과 함께 예배합니다.</span><span>아이들끼리 따로 드리는 예배를 원하시면 미리 전화해 주세요.</span><span>김정수 간사 <a href="tel:010-9962-3442">010-9962-3442</a></span></span></li>
-        <li><b>미리 볼 수 있나요?</b><span><a href="#sermon">지난 예배 영상</a>과 <a href="#visit">오시는 길</a>을 먼저 보고 오세요.</span></li>
+        <li><b>처음 가면 어떻게 하나요?</b><span>예배 뒤 1층 식당에서 새로 오신 분을 반갑게 맞이합니다.<br>점심도 함께 드시고 가세요.</span><img class="reach" src="char/jesus-reach.webp" alt="" loading="lazy" width="900" height="654" decoding="async" aria-hidden="true"></li>
+        <li><b>아이와 함께 가도 되나요?</b><span class="lines"><span>네, 아이와 함께 오세요.</span><span>예배는 온 가족이 함께 드립니다.</span><span>설교 시간에만 아이들이 아동부로 가서 눈높이에 맞는 이야기를 듣습니다.</span><span>궁금한 점은 김정수 간사 <a href="tel:010-9962-3442">010-9962-3442</a></span></span></li>
+        <li><b>미리 볼 수 있나요?</b><span><a href="#sermon">지난 예배 영상</a>과 <a href="#visit">오시는 길</a>을 먼저 둘러보고 오셔도 좋습니다.</span></li>
       </ol>
 
       <div class="sok">
         <div>
           <h3>속회</h3>
-          <p>속회는 감리교회의 작은 모임입니다. 등록하시면 한 속회에 속해 함께 말씀을 나누고 서로를 위해 기도합니다. 주일 공동식사 뒤에 속회별로 모입니다.</p>
+          <p>속회는 감리교회의 작은 모임입니다. 주일 점심을 함께한 뒤 속회별로 모여 이야기를 나누고 서로를 위해 기도합니다. 교회에 등록하시면 한 속회와 함께하실 수 있습니다.</p>
         </div>
         <ul aria-label="속회 이름">
           <li>안나 속회</li><li>마리아 속회</li><li>드보라 속회</li><li>빌립 속회</li>
@@ -579,10 +601,10 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
         <div><span class="no">우리 교회는</span><h2>이런 교회입니다</h2></div>
       </div>
       <ul class="four">
-        <li><img class="scene" src="char/scene-1-haircut.jpg" alt="" width="476" height="440" loading="lazy" decoding="async" aria-hidden="true"><b>지역과 어르신을 섬기는 교회</b><span>이미용 봉사로 이웃을 섬기고, 어르신들과 추억 여행을 떠납니다.</span></li>
-        <li><img class="scene" src="char/scene-2-pray.jpg" alt="" width="775" height="440" loading="lazy" decoding="async" aria-hidden="true"><b>아이와 어른이 함께 예배하는 교회</b><span>온 세대가 한 예배당에서 함께 예배합니다.</span></li>
-        <li><img class="scene" src="char/scene-3-read.jpg" alt="" width="559" height="440" loading="lazy" decoding="async" aria-hidden="true"><b>말씀으로 다음세대를 준비하는 교회</b><span>여름성경학교와 겨울캠프로 다음세대를 말씀으로 세웁니다.</span></li>
-        <li><img class="scene" src="char/scene-4-band.jpg" alt="" width="738" height="440" loading="lazy" decoding="async" aria-hidden="true"><b>문화가 숨 쉬는 교회</b><span>교회 밴드 AWG와 악기 교실, 성탄절 축제가 있습니다.</span></li>
+        <li><img class="scene" src="char/scene-1-haircut.jpg" alt="" loading="lazy" width="476" height="440" decoding="async" aria-hidden="true"><b>지역과 어르신을 섬기는 교회</b><span>머리 손질 봉사로 이웃을 돕고, 어르신들과 추억 여행을 떠납니다.</span></li>
+        <li><img class="scene" src="char/scene-2-pray.jpg" alt="" loading="lazy" width="775" height="440" decoding="async" aria-hidden="true"><b>아이와 어른이 함께 예배하는 교회</b><span>온 세대가 한 예배당에서 함께 예배합니다.</span></li>
+        <li><img class="scene" src="char/scene-3-read.jpg" alt="" loading="lazy" width="559" height="440" decoding="async" aria-hidden="true"><b>말씀으로 다음세대를 준비하는 교회</b><span>여름성경학교와 겨울캠프에서 아이들이 성경을 배우며 자랍니다.</span></li>
+        <li><img class="scene" src="char/scene-4-band.jpg" alt="" loading="lazy" width="738" height="440" decoding="async" aria-hidden="true"><b>문화가 숨 쉬는 교회</b><span>교회 밴드 AWG와 악기 교실, 성탄절 축제가 있습니다.</span></li>
       </ul>
     </div>
   </section>
@@ -592,6 +614,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
       <div>
         <span class="no" style="font-size:13px;letter-spacing:0.16em;color:var(--second)">교회 소개</span>
         <h2 style="margin:6px 0 22px">만남이 즐거운 교회</h2>
+        <span class="mini mini-about" aria-hidden="true"><img src="char/jesus-lamb.webp" alt="" loading="lazy" width="220" height="330" decoding="async"></span>
         <p class="say">광덕중앙교회는 지역을 섬기며 한국뿐만 아니라 세계선교를 위해 복음과 봉사의 사역을 감당하고자 합니다.</p>
         <div class="creed">
           <div><h3>비전</h3><ol>
@@ -625,9 +648,10 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
     <div class="wrap">
       <div class="sec-head">
         <div><span class="no">섬기는 사람들</span><h2>섬기는 사람들</h2></div>
-        <p>광덕중앙교회를 함께 섬기는 분들입니다.</p>
+        <p>교회에서 만나게 될 분들입니다. 편하게 인사해 주세요.</p>
       </div>
       <ul class="people">
+        <li class="mini mini-people" aria-hidden="true" style="padding:0;border:0"><img src="char/philip.webp" alt="" loading="lazy" width="190" height="332" decoding="async"></li>
         <li><small>담임목사</small><b>김범석 목사</b></li>
         <li><small>장로</small><b>호영숙 장로</b></li>
         <li><small>장로</small><b>이완옥 장로</b></li>
@@ -645,7 +669,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
         <a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener"><small>인스타그램</small><b>K-시골 교회 <em>@k_sigol_church</em></b><span>시골 교회의 일상과 웃음을 짧은 영상으로 올립니다.</span><i>팔로우하러 가기 →</i></a>
       </div>
       <div class="glass-wrap" aria-hidden="true">
-        <img class="glass" src="char/glass-thomas.jpg" alt="" width="1400" height="890" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="glass" src="char/glass-thomas.jpg" alt="" loading="lazy" width="1400" height="890" decoding="async" aria-hidden="true">
         <span class="note n1">여기가 그 교회?</span><span class="note n2">안에 재밌어 보이는데</span><span class="note n3">봐야 믿지!</span><span class="note n4">일단 구독부터</span>
       </div>
     </div>
@@ -658,8 +682,8 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
         <div><address id="addr"></address><p class="tel" id="tel"></p><p class="near">가까운 곳: 광덕면사무소, 공원주유소. 천안공원 버스 정류장이 교회 가까이에 있습니다.</p>
           <dl class="way">
             <dt>차로 오실 때</dt><dd>교회에는 차로 오시는 것이 가장 편합니다.</dd>
-            <dt>농촌택시로 오실 때</dt><dd>행정리나 광덕면 안에서 오신다면 농촌택시를 타고 <b>6번 정류장</b>에서 내리세요. 농촌택시는 천안시가 광덕면에서 운영하는, 전화로 부르는 택시입니다. <a href="tel:041-415-8000">041-415-8000</a>으로 전화해 타는 정류장 번호와 내릴 정류장 번호(6번)를 말하면 됩니다. 요금은 무료이고, 오전 7시부터 오후 8시까지 다닙니다.</dd>
-            <dt>교회 차량이 필요하실 때</dt><dd>오시기 어려운 분은 교회에서 차량으로 모시러 갑니다. 교회 <a href="tel:041-567-0422">041-567-0422</a> 또는 담임목사 <a href="tel:010-2824-8894">010-2824-8894</a>로 미리 문의해 주세요.</dd>
+            <dt>농촌택시로 오실 때</dt><dd>행정리나 광덕면 안에서 오신다면 농촌택시를 타고 <b>6번 정류장</b>에서 내리세요. 농촌택시는 천안시가 광덕면에서 운영하는, 전화로 부르는 택시입니다. <a href="tel:041-415-8000">041-415-8000</a>으로 전화해 타는 정류장 번호와 내릴 정류장 번호(6번)를 말씀하시면 됩니다. 요금은 무료이고, 오전 7시부터 오후 8시까지 다닙니다.</dd>
+            <dt>교회 차량이 필요하실 때</dt><dd>오시기 어려운 분은 교회에서 차량으로 모시러 갑니다. 교회 <a href="tel:041-567-0422">041-567-0422</a> 또는 담임목사 <a href="tel:010-2824-8894">010-2824-8894</a>로 미리 연락해 주세요.</dd>
           </dl></div>
         <div class="mapbox">
           <iframe title="광덕중앙교회 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EB%8F%99%EB%82%A8%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%A9%B4%20%EA%B4%91%EB%8D%95%EB%A1%9C%20220&amp;output=embed&amp;hl=ko&amp;z=15"></iframe>
@@ -678,7 +702,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
   <a class="main" href="#visit"><b>오시는 길</b><small>주일 오전 10시 30분</small></a>
 </nav>
 
-<div class="world" aria-hidden="true"><img src="char/world.jpg" alt="" width="2600" height="334" loading="lazy" decoding="async"></div>
+<div class="world" aria-hidden="true"><img src="char/world.jpg" alt="" loading="lazy" width="2600" height="334" decoding="async"></div>
 <footer>
   <div class="wrap foot-grid">
     <div class="foot-col foot-main">
@@ -806,7 +830,7 @@ function renderGrid() {
     li.append(b); grid.append(li);
   }
   grid.classList.remove("open");
-  $("grid-more").hidden = grid.children.length <= 4;
+  $("grid-more").hidden = grid.children.length <= (matchMedia("(max-width: 720px)").matches ? 4 : 6);
 }
 
 $("grid-more").addEventListener("click", () => { $("grid").classList.add("open"); $("grid-more").hidden = true; });
@@ -869,7 +893,7 @@ renderInfo(); heroVideo(); renderLatest(); renderGrid();
 (function () {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const els = document.querySelectorAll(".quick, main section > .wrap > *");
-  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px 25% 0px" });
   els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add("reveal"); io.observe(el); } });
 })();
 
