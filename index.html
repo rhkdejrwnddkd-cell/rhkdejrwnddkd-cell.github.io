@@ -170,6 +170,7 @@ h1 { font-size: clamp(40px, 7.6vw, 92px); line-height: 1.08; margin: 0; text-wra
 .sound { position: absolute; right: 16px; bottom: 16px; z-index: 3; font: 500 14px/1 var(--sans); padding: 10px 14px; border: 0; border-radius: 999px; cursor: pointer; background: rgba(0,0,0,0.55); color: #fff; }
 .ridge { display: none; position: absolute; left: 0; right: 0; bottom: -1px; height: 320px; overflow: hidden; pointer-events: none; }
 .ridge img { position: absolute; left: 50%; bottom: 0; width: max(100%, 1900px); max-width: none; height: auto; transform: translateX(-50%); }
+.ridge::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(rgba(243,238,227,0), #F3EEE3 78%); }
 @media (max-width: 720px) { .ridge img { width: 1500px; left: -150px; transform: none; } }
 
 /* A — 외벽: 영상이 화면 가득, 글은 왼쪽 아래 큰 고딕 */
@@ -349,7 +350,7 @@ body[data-cast="a"] .cast-a, body[data-cast="b"] .cast-b, body[data-cast="c"] .c
 .cast-d { height: 270px; overflow: hidden; }
 .cast-d img { bottom: 58px; left: max(16px, calc(50% - 540px)); width: min(930px, 92vw); }
 .cast-a img { bottom: 58px; }
-.cast-a::before { content: ""; position: absolute; bottom: 50px; left: calc(max(20px, calc(50% - 530px)) - 8px); width: 300px; height: 30px; background: radial-gradient(ellipse at center, rgba(8,20,12,0.6) 0%, rgba(8,20,12,0.32) 42%, transparent 70%); filter: blur(2px); }
+.cast-a::before { content: ""; position: absolute; bottom: 44px; left: calc(max(20px, calc(50% - 530px)) - 20px); width: 330px; height: 34px; filter: blur(2.5px); background: radial-gradient(ellipse 58px 8px at 84px 50%, rgba(6,18,10,0.7) 0%, rgba(6,18,10,0.34) 55%, transparent 100%), radial-gradient(ellipse 44px 7px at 172px 50%, rgba(6,18,10,0.66) 0%, rgba(6,18,10,0.3) 55%, transparent 100%), radial-gradient(ellipse 40px 7px at 244px 50%, rgba(6,18,10,0.66) 0%, rgba(6,18,10,0.3) 55%, transparent 100%), radial-gradient(ellipse 150px 15px at 165px 58%, rgba(6,18,10,0.26) 0%, transparent 100%); }
 .cast-a .c1 { left: max(20px, calc(50% - 530px)); width: 132px; z-index: 2; }
 .cast-a .c2 { left: calc(max(20px, calc(50% - 530px)) + 104px); width: 96px; }
 .cast-a .c3 { left: calc(max(20px, calc(50% - 530px)) + 180px); width: 90px; }
@@ -359,7 +360,7 @@ body[data-cast="a"] .cast-a, body[data-cast="b"] .cast-b, body[data-cast="c"] .c
 .cast-c .c2 { right: max(60px, calc(50% - 300px)); width: 84px; bottom: -16px; animation: peek 6.5s ease-in-out 1.2s infinite; }
 @keyframes peek { 0%, 100% { transform: translateY(14px); } 45%, 60% { transform: translateY(0); } }
 @media (max-width: 720px) {
-  .cast-a .c1 { width: 80px; left: 10px; } .cast-a::before { left: 2px; width: 100px; height: 20px; bottom: 52px; } .cast-a .c2, .cast-a .c3 { display: none; }
+  .cast-a .c1 { width: 80px; left: 10px; } .cast-a::before { left: -4px; width: 110px; height: 26px; bottom: 46px; background: radial-gradient(ellipse 38px 7px at 54px 50%, rgba(6,18,10,0.68) 0%, rgba(6,18,10,0.3) 55%, transparent 100%); } .cast-a .c2, .cast-a .c3 { display: none; }
   .cast-d img { width: 440px; max-width: none; left: 6px; }
   .cast-c .c1 { width: 78px; left: 20px; } .cast-c .c2 { width: 64px; right: 28px; }
 }
@@ -368,6 +369,17 @@ body[data-cast="a"] .cast-a, body[data-cast="b"] .cast-b, body[data-cast="c"] .c
 @media (min-width: 960px) { .four { grid-template-columns: repeat(4, 1fr); } }
 .four .scene { display: block; height: 150px; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; margin: 4px 0 16px; pointer-events: none; user-select: none; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-origin: 30% 100%; }
 .four li:hover .scene { transform: translateY(-4px) rotate(-1.2deg); }
+/* 입체감: 버튼·카드·칩 */
+.btn { box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 8px 18px rgba(0,0,0,0.16); transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(0,0,0,0.2), 0 14px 26px rgba(0,0,0,0.2); }
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(0,0,0,0.2), 0 3px 8px rgba(0,0,0,0.16); }
+.btn.line, .btn.line:hover, .btn.line:active { box-shadow: inset 0 0 0 2px currentColor, 0 8px 18px rgba(0,0,0,0.16); }
+body[data-sian="c"] .quick .wrap { box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 2px 4px rgba(22,44,30,0.08), 0 20px 46px rgba(22,44,30,0.2); }
+.channels a { box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 3px rgba(36,69,47,0.06), 0 12px 26px rgba(36,69,47,0.1); transition: transform .2s ease, box-shadow .2s ease; }
+.channels a:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 2px var(--mount), 0 4px 6px rgba(36,69,47,0.08), 0 20px 36px rgba(36,69,47,0.16); }
+.sok li { box-shadow: inset 3px 0 0 var(--wood), inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 0 rgba(0,0,0,0.14), 0 8px 16px rgba(0,0,0,0.18); }
+.sound { box-shadow: 0 2px 0 rgba(0,0,0,0.25), 0 8px 18px rgba(0,0,0,0.28); }
+@media (prefers-reduced-motion: reduce) { .btn, .channels a { transition: none; } .btn:hover, .channels a:hover { transform: none; } }
 .glass-wrap { position: relative; width: min(560px, 88%); margin: 14px auto -76px; pointer-events: none; user-select: none; }
 .glass { display: block; width: 100%; height: auto; }
 .note { position: absolute; font: 700 27px/1.15 "Gaegu", var(--sans); color: #4A3426; white-space: nowrap; letter-spacing: 0; }
