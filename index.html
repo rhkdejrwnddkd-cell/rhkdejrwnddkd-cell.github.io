@@ -124,6 +124,11 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: var(--display-w
   .head nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 18px; padding-bottom: 4px; scrollbar-width: none; }
   .head nav::-webkit-scrollbar { display: none; }
   .head nav a { white-space: nowrap; flex: none; }
+  .head .wrap { position: relative; }
+  .head nav { justify-content: space-between; gap: 10px; overflow-x: visible; }
+  .head nav a.btn { position: absolute; top: 12px; right: var(--pad, 20px); padding: 8px 12px; font-size: 14px; }
+  .brand { max-width: calc(100% - 124px); }
+  @media (max-width: 360px) { .head nav { font-size: 15px; gap: 8px; } }
 }
 
 /* 감리회 로고: 흰 바탕 검정 그림이라, 어두운 곳에서는 뒤집어 흰 선으로 보여 줍니다 */
