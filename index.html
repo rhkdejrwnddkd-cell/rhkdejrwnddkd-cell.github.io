@@ -257,6 +257,8 @@ body[data-sian="b"] .first { background: var(--wood-deep); }
 
 /* 속회 */
 .sok { margin-top: 44px; padding-top: 28px; border-top: 2px solid rgba(243,238,227,0.4); display: grid; gap: 20px 44px; align-items: center; }
+.steps li:nth-child(2) { position: relative; }
+.reach { position: absolute; left: 0; bottom: 100%; width: min(320px, 92%); height: auto; transform: translateY(calc(7.6% + 2px)); z-index: 2; pointer-events: none; user-select: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.35)); }
 .sok h3 { font-size: 28px; margin: 0 0 8px; }
 .sok p { margin: 0; color: #D9CDB6; max-width: 32em; }
 .sok ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -415,6 +417,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
   .people { grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .people b { font-size: 20px; }
   .sok { margin-top: 32px; }
+  .reach { width: 170px; left: auto; right: -6px; }
   .sok li { font-size: 17px; padding: 12px 14px; }
   .grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
   .grid:not(.open) li:nth-child(n+5) { display: none; }
@@ -530,7 +533,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
       </div>
       <ol class="steps">
         <li><b>예배는 언제 드리나요?</b><span id="first-time"></span></li>
-        <li><b>처음 가면 어떻게 하나요?</b><span>새로 오신 분은 1층 식당에서 환대합니다.<br>주일예배 뒤에는 함께 식사합니다.</span></li>
+        <li><b>처음 가면 어떻게 하나요?</b><span>새로 오신 분은 1층 식당에서 환대합니다.<br>주일예배 뒤에는 함께 식사합니다.</span><img class="reach" src="char/jesus-reach.png" alt="" width="900" height="655" loading="lazy" decoding="async" aria-hidden="true"></li>
         <li><b>아이와 함께 가도 되나요?</b><span class="lines"><span>네, 함께 오세요.</span><span>아동부는 주일 대예배와 같은 시간에 어른들과 함께 예배합니다.</span><span>아이들끼리 따로 드리는 예배를 원하시면 미리 전화해 주세요.</span><span>김정수 간사 <a href="tel:010-9962-3442">010-9962-3442</a></span></span></li>
         <li><b>미리 볼 수 있나요?</b><span><a href="#sermon">지난 예배 영상</a>과 <a href="#visit">오시는 길</a>을 먼저 보고 오세요.</span></li>
       </ol>
