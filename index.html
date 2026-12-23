@@ -52,6 +52,7 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preload" as="image" href="https://i.ytimg.com/vi/N887CQjBL10/hqdefault.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap&text=%20%21%3F%EA%B0%80%EA%B5%90%EA%B5%AC%EA%B7%B8%EA%B8%B0%EB%8A%94%EB%8B%A8%EB%8D%B0%EB%8F%85%EB%AF%BF%EB%B0%8C%EB%B3%B4%EB%B4%90%EB%B6%80%EC%95%88%EC%95%BC%EC%96%B4%EC%97%90%EC%97%AC%EC%9D%B4%EC%9D%BC%EC%9E%AC%EC%A7%80%ED%84%B0%ED%9A%8C">
 <script>
 /* 글꼴이 준비되기 전에 글자 모양이 바뀌어 보이지 않도록, 첫 화면 글자는 글꼴이 준비된 뒤(길어도 1.5초) 한 번에 나타납니다 */
 (function () {
@@ -367,8 +368,15 @@ body[data-cast="a"] .cast-a, body[data-cast="b"] .cast-b, body[data-cast="c"] .c
 @media (min-width: 960px) { .four { grid-template-columns: repeat(4, 1fr); } }
 .four .scene { display: block; height: 150px; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; margin: 4px 0 16px; pointer-events: none; user-select: none; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-origin: 30% 100%; }
 .four li:hover .scene { transform: translateY(-4px) rotate(-1.2deg); }
-.glass { display: block; width: min(560px, 88%); height: auto; margin: 14px auto -76px; pointer-events: none; user-select: none; }
-@media (max-width: 720px) { .glass { margin: 10px auto -56px; width: 92%; } }
+.glass-wrap { position: relative; width: min(560px, 88%); margin: 14px auto -76px; pointer-events: none; user-select: none; }
+.glass { display: block; width: 100%; height: auto; }
+.note { position: absolute; font: 700 27px/1.15 "Gaegu", var(--sans); color: #4A3426; white-space: nowrap; letter-spacing: 0; }
+.note::after { content: ""; display: block; height: 7px; margin-top: 2px; border-bottom: 2px solid currentColor; border-radius: 0 0 60% 40%; opacity: .55; }
+.n1 { right: 80%; top: 9%; transform: rotate(-9deg); }
+.n2 { left: 80%; top: 6%; transform: rotate(6deg); color: #8A5A2B; }
+.n3 { left: 99%; top: 42%; transform: rotate(-4deg); font-size: 31px; }
+.n4 { right: 100%; top: 64%; transform: rotate(5deg); color: #24452F; }
+@media (max-width: 720px) { .glass-wrap { margin: 14px auto -56px; width: 92%; padding-top: 22px; } .note { font-size: 21px; } .note::after { height: 5px; } .n1 { right: auto; left: 2%; top: 0; transform: rotate(-5deg); } .n3 { left: auto; right: 2%; top: 2px; font-size: 22px; transform: rotate(4deg); } .n2, .n4 { display: none; } }
 .world { display: block; overflow: hidden; background: var(--bg); line-height: 0; margin-top: -20px; }
 .world img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
 @media (max-width: 720px) {
@@ -472,7 +480,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
   </div>
   <button class="sound" id="sound" type="button" hidden>홍보영상 소리 켜고 보기</button>
   <div class="ridge" aria-hidden="true"><img src="char/ridge.png" alt="" width="2200" height="285" decoding="async"></div>
-  <div class="cast cast-a" aria-hidden="true"><img class="c1" src="char/jesus-open.png" alt="" width="247" height="349"><img class="c2" src="char/peter.png" alt="" width="197" height="340"><img class="c3" src="char/john.png" alt="" width="194" height="325"></div>
+  <div class="cast cast-a" aria-hidden="true"><img class="c1" src="char/jesus-open.png" alt="" width="234" height="335"><img class="c2" src="char/peter.png" alt="" width="183" height="326"><img class="c3" src="char/john.png" alt="" width="181" height="311"></div>
 </div>
 
 <div class="quick">
@@ -536,7 +544,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
       </div>
       <ol class="steps">
         <li><b>예배는 언제 드리나요?</b><span id="first-time"></span></li>
-        <li><b>처음 가면 어떻게 하나요?</b><span>새로 오신 분은 1층 식당에서 환대합니다.<br>주일예배 뒤에는 함께 식사합니다.</span><img class="reach" src="char/jesus-reach.png" alt="" width="900" height="655" loading="lazy" decoding="async" aria-hidden="true"></li>
+        <li><b>처음 가면 어떻게 하나요?</b><span>새로 오신 분은 1층 식당에서 환대합니다.<br>주일예배 뒤에는 함께 식사합니다.</span><img class="reach" src="char/jesus-reach.png" alt="" width="900" height="654" loading="lazy" decoding="async" aria-hidden="true"></li>
         <li><b>아이와 함께 가도 되나요?</b><span class="lines"><span>네, 함께 오세요.</span><span>아동부는 주일 대예배와 같은 시간에 어른들과 함께 예배합니다.</span><span>아이들끼리 따로 드리는 예배를 원하시면 미리 전화해 주세요.</span><span>김정수 간사 <a href="tel:010-9962-3442">010-9962-3442</a></span></span></li>
         <li><b>미리 볼 수 있나요?</b><span><a href="#sermon">지난 예배 영상</a>과 <a href="#visit">오시는 길</a>을 먼저 보고 오세요.</span></li>
       </ol>
@@ -624,7 +632,10 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
         <a href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener"><small>유튜브</small><b>광덕중앙감리교회</b><span>주일·수요예배 말씀과 AWG 찬양을 매주 올립니다.</span><i>구독하러 가기 →</i></a>
         <a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener"><small>인스타그램</small><b>K-시골 교회 <em>@k_sigol_church</em></b><span>시골 교회의 일상과 웃음을 짧은 영상으로 올립니다.</span><i>팔로우하러 가기 →</i></a>
       </div>
-      <img class="glass" src="char/glass-thomas.jpg" alt="" width="1400" height="890" loading="lazy" decoding="async" aria-hidden="true">
+      <div class="glass-wrap" aria-hidden="true">
+        <img class="glass" src="char/glass-thomas.jpg" alt="" width="1400" height="890" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="note n1">여기가 그 교회?</span><span class="note n2">안에 재밌어 보이는데</span><span class="note n3">봐야 믿지!</span><span class="note n4">일단 구독부터</span>
+      </div>
     </div>
   </section>
 
