@@ -173,7 +173,7 @@ body[data-sian="b"] .head .kmc, body[data-sian="b"] .kmc.on-bg, body[data-sian="
 .eyebrow { font-size: 14px; letter-spacing: 0.16em; margin: 0; }
 h1 { font-size: clamp(40px, 7.6vw, 92px); line-height: 1.08; margin: 0; text-wrap: balance; }
 .lead { margin: 0; max-width: 30em; font-size: 19px;  text-wrap: balance; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(16px, 2.4vw, 30px); }
 .sound { position: absolute; right: 16px; bottom: 16px; z-index: 3; font: 500 14px/1 var(--sans); padding: 10px 14px; border: 0; border-radius: 999px; cursor: pointer; background: rgba(0,0,0,0.55); color: #fff; }
 .ridge { display: none; position: absolute; left: 0; right: 0; bottom: -1px; height: 320px; overflow: hidden; pointer-events: none; }
 .ridge img { position: absolute; left: 50%; bottom: 0; width: max(100%, 1900px); max-width: none; height: auto; transform: translateX(-50%); }
@@ -271,7 +271,7 @@ body[data-sian="b"] .first { background: var(--wood-deep); }
 .sok { margin-top: 44px; padding-top: 28px; border-top: 2px solid rgba(243,238,227,0.4); display: grid; gap: 20px 44px; align-items: center; }
 .steps li:nth-child(2) { position: relative; }
 .steps li:nth-child(2)::after { content: ""; position: absolute; z-index: 1; left: 0; top: -10px; width: min(340px, 96%); height: 52px; pointer-events: none; filter: blur(3px); background: radial-gradient(ellipse 30% 9px at 29% 10px, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 50%, transparent 100%), radial-gradient(ellipse 24% 17px at 76% 30px, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.15) 55%, transparent 100%); }
-.reach { position: absolute; left: 0; bottom: 100%; width: min(320px, 92%); height: auto; transform: translateY(calc(7.6% + 2px)); z-index: 2; pointer-events: none; user-select: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.35)); }
+.reach { position: absolute; left: 0; bottom: 100%; width: min(320px, 92%); height: auto; transform: translateY(7%); z-index: 2; pointer-events: none; user-select: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.35)); }
 .sok h3 { font-size: 28px; margin: 0 0 8px; }
 .sok p { margin: 0; color: #D9CDB6; max-width: 32em; }
 .sok ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -295,6 +295,14 @@ body[data-sian="b"] .first { background: var(--wood-deep); }
 .way dt { font: var(--display-w) 19px/1.4 var(--display); letter-spacing: -0.02em; padding-top: 14px; border-top: 1px solid var(--line); }
 .way dd { margin: 4px 0 16px; color: var(--muted); font-size: 16px; }
 .way dd b { color: var(--ink); }
+.way details { border-top: 1px solid var(--line); }
+.way details:last-child { border-bottom: 1px solid var(--line); }
+.way summary { font: var(--display-w) 19px/1.4 var(--display); letter-spacing: -0.02em; padding: 14px 34px 14px 0; cursor: pointer; list-style: none; position: relative; }
+.way summary::-webkit-details-marker { display: none; }
+.way summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+.way details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+.way details p { margin: -4px 0 16px; color: var(--muted); font-size: 16px; }
+.way details p b { color: var(--ink); }
 
 /* 주보: 왼쪽에 이번 주 주보 버튼, 오른쪽에 지난 주보 보관함 */
 .jubo { display: grid; gap: 32px 44px; align-items: start; }
@@ -520,7 +528,6 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
     <div class="hero-text">
       <p class="eyebrow">만남이 즐거운 교회 · Since 1953</p>
       <h1>산자락에서,<br>예배하는 교회</h1>
-      <p class="lead">우리가 힘들고 지칠 때, 하나님은 쉼과 위로를 주십니다. 광덕중앙교회는 지역을 섬기며 복음과 봉사의 사역을 감당하는 교회입니다.</p>
       <div class="cta">
         <a class="btn" href="#sermon">▶ 이번 주 말씀 듣기</a>
         <a class="btn line" href="#visit">오시는 길</a>
@@ -601,7 +608,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
       <div class="sok">
         <div>
           <h3>속회</h3>
-          <p>속회는 감리교회의 작은 모임입니다. 주일 점심을 함께한 뒤 속회별로 모여 이야기를 나누고 서로를 위해 기도합니다. 교회에 등록하시면 한 속회와 함께하실 수 있습니다.</p>
+          <p>속회는 감리교회의 작은 모임입니다. 주일 점심 뒤에 모여 이야기를 나누고 서로를 위해 기도합니다.</p>
         </div>
         <ul class="signs" aria-label="속회 이름">
           <li class="sg1"><img src="char/sign-1.webp" alt="" width="440" height="463" loading="lazy" decoding="async"><span>안나 속회</span></li>
@@ -653,11 +660,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
         <dt>담임</dt><dd>김범석 목사</dd>
         <dt>세운 날</dt><dd>1953년 2월 5일</dd>
         <dt>핵심 사역</dt><dd>말씀 · 영성 · 전도 · 교육 · 문화</dd>
-        <dt>속회</dt><dd>안나 · 마리아 · 드보라 · 빌립</dd>
-        <dt>찬양</dt><dd>AWG 찬양단</dd>
         <dt>악기 교실</dt><dd>통기타 · 일렉기타 · 베이스 · 피아노 · 드럼</dd>
-        <dt>유튜브</dt><dd><a href="https://www.youtube.com/@광덕중앙감리교회" target="_blank" rel="noopener">광덕중앙감리교회</a></dd>
-        <dt>인스타그램</dt><dd><a href="https://www.instagram.com/k_sigol_church/" target="_blank" rel="noopener">@k_sigol_church</a></dd>
       </dl>
     </div>
   </section>
@@ -698,11 +701,11 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
       <div class="sec-head"><div><span class="no">오시는 길</span><h2>광덕면에서 만나요</h2></div></div>
       <div class="visit-grid">
         <div><address id="addr"></address><p class="tel" id="tel"></p><p class="near">가까운 곳: 광덕면사무소, 공원주유소. 천안공원 버스 정류장이 교회 가까이에 있습니다.</p>
-          <dl class="way">
-            <dt>차로 오실 때</dt><dd>교회에는 차로 오시는 것이 가장 편합니다.</dd>
-            <dt>농촌택시로 오실 때</dt><dd>행정리나 광덕면 안에서 오신다면 농촌택시를 타고 <b>6번 정류장</b>에서 내리세요. 농촌택시는 천안시가 광덕면에서 운영하는, 전화로 부르는 택시입니다. <a href="tel:041-415-8000">041-415-8000</a>으로 전화해 타는 정류장 번호와 내릴 정류장 번호(6번)를 말씀하시면 됩니다. 요금은 무료이고, 오전 7시부터 오후 8시까지 다닙니다.</dd>
-            <dt>교회 차량이 필요하실 때</dt><dd>오시기 어려운 분은 교회에서 차량으로 모시러 갑니다. 교회 <a href="tel:041-567-0422">041-567-0422</a> 또는 담임목사 <a href="tel:010-2824-8894">010-2824-8894</a>로 미리 연락해 주세요.</dd>
-          </dl></div>
+          <div class="way">
+            <details open><summary>차로 오실 때</summary><p>교회에는 차로 오시는 것이 가장 편합니다.</p></details>
+            <details><summary>농촌택시로 오실 때</summary><p>행정리나 광덕면 안에서 오신다면 농촌택시를 타고 <b>6번 정류장</b>에서 내리세요. 농촌택시는 천안시가 광덕면에서 운영하는, 전화로 부르는 택시입니다. <a href="tel:041-415-8000">041-415-8000</a>으로 전화해 타는 정류장 번호와 내릴 정류장 번호(6번)를 말씀하시면 됩니다. 요금은 무료이고, 오전 7시부터 오후 8시까지 다닙니다.</p></details>
+            <details><summary>교회 차량이 필요하실 때</summary><p>오시기 어려운 분은 교회에서 차량으로 모시러 갑니다. 교회 <a href="tel:041-567-0422">041-567-0422</a> 또는 담임목사 <a href="tel:010-2824-8894">010-2824-8894</a>로 미리 연락해 주세요.</p></details>
+          </div></div>
         <div class="mapbox">
           <iframe title="광덕중앙교회 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EB%8F%99%EB%82%A8%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%A9%B4%20%EA%B4%91%EB%8D%95%EB%A1%9C%20220&amp;output=embed&amp;hl=ko&amp;z=15"></iframe>
         <div class="links">
