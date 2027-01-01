@@ -563,6 +563,7 @@ footer .legal p { margin: 0 0 6px; max-width: 60em; }
       <div class="tabs" role="tablist" aria-label="영상 종류">
         <button class="tab" role="tab" data-kind="sermon" aria-selected="true">말씀</button>
         <button class="tab" role="tab" data-kind="praise" aria-selected="false">AWG 찬양</button>
+        <button class="tab" role="tab" data-kind="content" aria-selected="false">광덕중앙교회 콘텐츠</button>
         <button class="tab" role="tab" data-kind="all" aria-selected="false">전체</button>
       </div>
       <ul class="grid" id="grid"></ul>
@@ -794,15 +795,28 @@ const SEED = [
 
 const $ = (id) => document.getElementById(id);
 
+const KIND_LABEL = { sermon: "말씀", praise: "AWG 찬양", special: "예배 특별 순서", content: "광덕중앙교회 콘텐츠", promo: "교회 소개" };
+
+/* 영상 종류: 예배 영상이라는 표시(설교자, 성경 구절, 날짜와 예배 이름)가 없으면 모두 '광덕중앙교회 콘텐츠'입니다.
+   제목에 '예배'라는 말만 있는 영상(예: AI로 예배 PPT 만들기)은 예배 영상으로 보지 않습니다. */
+function kindOf(raw) {
+  const worship = /김범석\s*목사|\d+\s*장\s*\d+\s*절|통독/.test(raw)
+    || /광덕중앙(감리)?교회\s*(주일|수요|새벽|금요|성탄절?|송구영신)\s*(예배|기도회)/.test(raw)
+    || (/예배|기도회/.test(raw) && /^\W*\d+월\s*\d+일|\b20\d{6}\b/.test(raw));
+  if (!worship) return "content";
+  if (/선교회|연주/.test(raw)) return "special";
+  return /찬양/.test(raw) ? "praise" : "sermon";
+}
+
 /* 유튜브 제목에서 설교 제목·본문·예배 종류를 읽어 냅니다 */
 function parse(v) {
   const raw = v.title;
-  const kind = /찬양/.test(raw) ? "praise" : "sermon";
-  const service = /수요/.test(raw) ? "수요예배" : /주일/.test(raw) ? "주일예배" : /새벽/.test(raw) ? "새벽예배" : "";
+  const kind = kindOf(raw);
+  const service = /수요/.test(raw) ? "수요예배" : /주일/.test(raw) ? "주일예배" : /새벽/.test(raw) ? "새벽예배" : /성탄/.test(raw) ? "성탄절예배" : /송구영신/.test(raw) ? "송구영신예배" : "";
   let name = "", scripture = "";
   const parts = raw.replace(/[(\[]?\b20\d{6}\b[)\]]?/g, " ").split(/[,，]/).map((s) => s.trim().replace(/[.。]+$/, ""));
   for (let p of parts) {
-    p = p.replace(/광덕중앙(감리)?교회/g, "").replace(/(주일|수요|새벽|금요)\s*예배/g, "").replace(/^\s*말씀\s*$/, "").replace(/김범석\s*목사/g, "").replace(/[()]/g, "").trim();
+    p = p.replace(/광덕중앙(감리)?교회/g, "").replace(/(주일|수요|새벽|금요|성탄절?|송구영신)\s*(예배|기도회)/g, "").replace(/^\s*말씀\s*$/, "").replace(/김범석\s*목사/g, "").replace(/[()]/g, "").trim();
     if (!p) continue;
     if (/\d+\s*(장|편)/.test(p)) { if (!scripture) scripture = p.replace(/(\D)(\d)/, "$1 $2").replace(/\s+/g, " ").replace(/장(\d)/, "장 $1"); }
     else if (!name) name = p;
@@ -812,6 +826,7 @@ function parse(v) {
   const full = kind === "sermon" && /^\d+월\s*\d+일$/.test(name);
   if (full) name = (service || "예배") + " 전체 영상 · " + name;
   if (!name) name = scripture || raw;
+  if (kind === "content") { name = raw; scripture = ""; }
   const d = v.published ? new Date(v.published) : null;
   const date = d && !isNaN(d) ? `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.` : "";
   return { ...v, kind, service, name, full, scripture: kind === "sermon" && name !== scripture ? scripture : "", date };
@@ -830,9 +845,9 @@ function show(v, autoplay) {
     $("player-poster").style.backgroundImage = `url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`;
     $("player-poster").onclick = play;
   }
-  $("now-kind").textContent = v.kind === "praise" ? "AWG 찬양" : "말씀";
+  $("now-kind").textContent = KIND_LABEL[v.kind];
   $("now-title").textContent = v.name;
-  $("now-meta").textContent = [v.scripture, v.service, v.kind === "sermon" ? "김범석 목사" : "", v.date].filter(Boolean).join(" · ");
+  $("now-meta").textContent = [v.scripture, v.kind === "content" ? "" : v.service, v.kind === "sermon" ? "김범석 목사" : "", v.date].filter(Boolean).join(" · ");
   if (autoplay) $("sermon").scrollIntoView();
 }
 
@@ -844,7 +859,7 @@ function renderGrid() {
     const b = document.createElement("button");
     b.className = "vid"; b.type = "button";
     b.innerHTML = `<span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><span class="badge ${v.kind}"></span></span><b></b><span class="meta"></span>`;
-    b.querySelector(".badge").textContent = v.kind === "praise" ? "찬양" : (v.service || "말씀");
+    b.querySelector(".badge").textContent = v.kind === "praise" ? "찬양" : v.kind === "content" ? "콘텐츠" : (v.service || "말씀");
     b.querySelector("b").textContent = v.name;
     b.querySelector(".meta").textContent = [v.scripture, v.date].filter(Boolean).join(" · ");
     b.addEventListener("click", () => show(v, true));
@@ -857,7 +872,7 @@ function renderGrid() {
 $("grid-more").addEventListener("click", () => { $("grid").classList.add("open"); $("grid-more").hidden = true; });
 
 function renderLatest() {
-  const s = videos.find((v) => v.kind === "sermon" && !v.full) || videos.find((v) => v.kind === "sermon") || videos[0];
+  const s = videos.find((v) => v.kind === "sermon" && !v.full) || videos.find((v) => v.kind === "sermon");
   if (s) { show(s, false); $("now-kind").textContent = "가장 최근 말씀"; }
 }
 
